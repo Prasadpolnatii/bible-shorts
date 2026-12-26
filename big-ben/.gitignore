@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+.venv/
+
+__pycache__/
+
+# Rendered by scripts/render_plates.sh and scripts/render_shot.sh
+public/plates/*.png
+public/plates/*.json
