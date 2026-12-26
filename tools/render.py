@@ -7,7 +7,7 @@
 
 After "row":  cd FILM && bash scripts/join.sh WIDTH
 """
-import concurrent.futures as cf, datetime as D, glob, json, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
+import concurrent.futures as cf, datetime as D, glob, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -27,7 +27,7 @@ def pages(path, key):
     while True:
         r = sh("gh", "api", f"repos/{repo()}/{path}?per_page=100&page={page}", text=True)
         if r.returncode: sys.exit(r.stderr.strip())
-        got = json.loads(r.stdout)[key]; out += got; page += 1
+        got = json.loads(r.stdout); got = got[key] if key else got; out += got; page += 1
         if len(got) < 100: return out
 
 
@@ -62,19 +62,18 @@ def status(runs):
 
 
 def fetch(run, folder):
+    """From the release "render-RUN" (pieces and, for a whole render, the joined film); not from the artifact storage, which some networks block."""
     d = pathlib.Path(folder); d.mkdir(parents=True, exist_ok=True)
-    todo = [a for a in pages(f"actions/runs/{run}/artifacts", "artifacts") if a["name"].startswith("piece-") and not a["expired"] and not (d / f"{a['name']}.ok").exists()]
+    r = sh("gh", "api", f"repos/{repo()}/releases/tags/render-{run}", text=True)
+    if r.returncode: sys.exit(f"no release render-{run} yet, or it is deleted: {r.stderr.strip()}")
+    todo = [a for a in pages(f"releases/{json.loads(r.stdout)['id']}/assets", None) if a["name"].endswith(".mp4") and a["state"] == "uploaded" and not ((d / a["name"]).exists() and (d / a["name"]).stat().st_size == a["size"])]
     def one(a):
-        r = sh("gh", "api", f"repos/{repo()}/actions/artifacts/{a['id']}/zip")
-        if r.returncode: return a["name"]
-        with tempfile.TemporaryDirectory(dir=d) as t:
-            z = pathlib.Path(t) / "a.zip"; z.write_bytes(r.stdout)
-            with zipfile.ZipFile(z) as f:
-                for n in f.namelist():
-                    if re.fullmatch(r"\d{5}\.mp4", n): f.extract(n, t); shutil.move(f"{t}/{n}", d / n)
-        (d / f"{a['name']}.ok").touch()
+        t = d / (a["name"] + ".part")
+        with open(t, "wb") as f: r = subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream", f"repos/{repo()}/releases/assets/{a['id']}"], stdout=f, stderr=subprocess.PIPE, text=True)
+        if r.returncode or t.stat().st_size != a["size"]: t.unlink(); return f"{a['name']}: {r.stderr.strip()[:200]}"
+        t.rename(d / a["name"])
     with cf.ThreadPoolExecutor(4) as ex: failed = [n for n in ex.map(one, todo) if n]
-    print(f"{len(list(d.glob('*.mp4')))} pieces in {d}" + (f", try again: {failed}" if failed else ""))
+    print(f"{len(list(d.glob('[0-9]*.mp4')))} pieces in {d}" + (f", try again: {failed}" if failed else "")); sys.exit(bool(failed))
 
 
 def row(film, width, dirs):

@@ -85,13 +85,16 @@ bash lens/build.sh
 LENS_MAP=assets/map LENS_CACHE=cache build/lens still look.jpg 540 960 1.5,14.6,35.2     # quick look at three moments (seconds)
 ```
 
+**In Codex cloud:** if `/workspace/scratch/golden-env.sh` is missing, run `bash tools/codex_setup.sh` first (several minutes, once per
+computer), then `source /workspace/scratch/golden-env.sh` in every new shell. It prepares everything above except the map, and the voice.
+
 The voice needs its own Python 3.11: `pip install chatterbox-tts==0.1.7 torch==2.6.0 torchaudio==2.6.0 faster-whisper`.
 
 ## Rendering on GitHub
 
 1. Commit and push the film. Then copy `.github/render.example.json` to `.github/render.json`, set `film`, `width`, `pieces`, `computers`, and push it to `main`. **Every pushed change of that file starts a render**; put `[skip ci]` into the message if it must not.
 2. `computers` is how many may work at once. A free account has 20 at a time. **Use 10 while another film or repository of the user is rendering, 20 when nothing else runs. Look first.** Never cancel, clear or change a render you did not start.
-3. `python3 tools/render.py status RUN` and `fetch RUN DIR`. Pieces stay on GitHub for one day only: fetch while it runs.
+3. `python3 tools/render.py status RUN` and `fetch RUN DIR`. The pieces lie in the release `render-RUN` until you delete them with `scripts/clean_github.sh RUN`; do that after the film is delivered.
 4. `python3 tools/render.py row FILM 2160 DIR`, then `cd FILM && bash scripts/join.sh 2160`.
 5. Only a few seconds are wrong? Draw only those: `"list": [{"n": "a1", "from": 72, "to": 121}]`, fetch into a second folder and give both to `row`; the later one wins.
 

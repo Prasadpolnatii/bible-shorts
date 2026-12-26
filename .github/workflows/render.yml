@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write       # finished pieces are also kept in a release "render-RUN", because some networks block the artifact storage
 
 concurrency:
   group: render-${{ github.sha }}
@@ -57,6 +57,9 @@ jobs:
           only=$(jq -c '.only // []' .github/render.json); pieces=$(python3 "$film/scripts/split.py" "$(jq -r .pieces .github/render.json)" | jq -c --argjson only "$only" 'if ($only | length) > 0 then map(select(.n as $n | $only | index($n) != null)) else . end')
           list=$(jq -c '.list // []' .github/render.json); if [ "$list" != "[]" ]; then pieces=$list only=list; fi
           { echo "computers=$(jq -r '.computers // 10' .github/render.json)"; echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; } | tee -a "$GITHUB_OUTPUT"
+      - name: A place for the finished pieces
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release view render-${{ github.run_id }} > /dev/null 2>&1 || gh release create render-${{ github.run_id }} --prerelease --target ${{ github.sha }} --title "Pieces of render ${{ github.run_id }}" --notes "Made by the render workflow. Delete with scripts/clean_github.sh when the film is finished."
       - id: keys
         run: |
           cd "${{ steps.order.outputs.film }}"
@@ -194,6 +197,9 @@ jobs:
         run: |
           time bash scripts/piece.sh ${{ needs.plan.outputs.width }} ${{ matrix.piece.from }} ${{ matrix.piece.to }}
           tail -3 out/${{ needs.plan.outputs.width }}/log/pictures-*.log; ls -la out/${{ needs.plan.outputs.width }}/film
+      - name: Keep the piece in the release too
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: for try in 1 2 3; do gh release upload render-${{ github.run_id }} ${{ needs.plan.outputs.film }}/out/${{ needs.plan.outputs.width }}/film/*.mp4 --clobber && exit 0; sleep 10; done; exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: piece-${{ matrix.piece.n }}
@@ -222,6 +228,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
           bash scripts/join.sh ${{ needs.plan.outputs.width }}
           for f in out/*.mp4; do ls -la "$f"; bash checks/film.sh "$f"; done
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload render-${{ github.run_id }} ${{ needs.plan.outputs.film }}/out/*.mp4 --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: film-${{ needs.plan.outputs.width }}
