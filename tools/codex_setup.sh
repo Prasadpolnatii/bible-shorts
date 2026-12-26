@@ -49,7 +49,7 @@ cd "$film"
 [ -x .venv/bin/python ] || uv venv --python 3.12 .venv
 uv pip install -q --python .venv/bin/python numpy scipy pillow opencv-python-headless pyshp soundfile
 [ -x "$VOICE" ] || uv venv --python 3.11 "$base/voice"
-uv pip install -q --python "$VOICE" --index https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 chatterbox-tts==0.1.7 faster-whisper==1.2.1 setuptools==80.9.0
+uv pip install -q --python "$VOICE" --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-first-match torch==2.6.0+cpu torchaudio==2.6.0+cpu chatterbox-tts==0.1.7 faster-whisper==1.2.1 setuptools==80.9.0
 "$VOICE" - <<'PY'
 from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import hf_hub_download
