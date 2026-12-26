@@ -1,0 +1,231 @@
+name: Render a film
+
+# Draws a film of this repository on GitHub's own computers: its 3D sets are built once and kept, then the film is cut into
+# pieces that take equally long, every piece is drawn on a computer of its own, and the last job joins them and adds the sound.
+#
+# To start: copy .github/render.example.json to .github/render.json, change it (film, width 1080 or 2160, pieces, computers: how
+# many may work at once) and push it to main. The film is then under
+# "Artifacts" at the bottom of the run's page for one day.
+# To redraw only some pieces after a change, name them: "only": ["03", "17"]. They are then joined by hand (scripts/join.sh).
+# When the last pieces of a run sit on slow computers, let the free ones draw parts of them as well: "list": [{"n": "57a", "from": 1888, "to": 1902}, ...].
+on:
+  push:
+    branches: [main]
+    paths: [".github/render.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.sha }}
+
+env:
+  GLIBC_TUNABLES: glibc.malloc.hugetlb=1
+  TOOLS: libembree-dev libstb-dev libjpeg-dev ffmpeg
+
+jobs:
+  plan:
+    name: Cut the film into pieces
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      film: ${{ steps.order.outputs.film }}
+      width: ${{ steps.order.outputs.width }}
+      pieces: ${{ steps.order.outputs.pieces }}
+      computers: ${{ steps.order.outputs.computers }}
+      whole: ${{ steps.order.outputs.whole }}
+      things: ${{ steps.keys.outputs.things }}
+      sets: ${{ steps.keys.outputs.sets }}
+      groups: ${{ steps.keys.outputs.groups }}
+      apart: ${{ steps.keys.outputs.apart }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /*/scripts/
+            /*/src/
+            /*/lens/
+            /*/map/*.py
+            /*/assets/*.py
+            /*/assets/*.json
+      - id: order
+        run: |
+          film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
+          only=$(jq -c '.only // []' .github/render.json); pieces=$(python3 "$film/scripts/split.py" "$(jq -r .pieces .github/render.json)" | jq -c --argjson only "$only" 'if ($only | length) > 0 then map(select(.n as $n | $only | index($n) != null)) else . end')
+          list=$(jq -c '.list // []' .github/render.json); if [ "$list" != "[]" ]; then pieces=$list only=list; fi
+          { echo "computers=$(jq -r '.computers // 10' .github/render.json)"; echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; } | tee -a "$GITHUB_OUTPUT"
+      - id: keys
+        run: |
+          cd "${{ steps.order.outputs.film }}"
+          things=$(cat $(ls assets/*.py assets/*.json map/*.py scripts/assets.sh 2>/dev/null) | sha256sum | cut -c1-16)
+          sets=$(cat $(ls lens/*.h | grep -v -E "/(shots|film|fx|paint|light|img)\.h") | sha256sum | cut -c1-16)
+          # a film whose sets take long to build lists them in scripts/sets.json; otherwise every computer builds the few it needs
+          if [ -f scripts/sets.json ]; then groups=$(jq -c . scripts/sets.json) apart=true; else groups='[{"name":"none","moments":"0"}]' apart=false; fi
+          { echo "things=things-$things"; echo "sets=sets-$things-$sets"; echo "groups=$groups"; echo "apart=$apart"; } | tee -a "$GITHUB_OUTPUT"
+
+  things:
+    name: Map, stone textures, letters and carvings
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/cache/restore@v4
+        id: have
+        with:
+          key: ${{ needs.plan.outputs.things }}
+          path: |
+            ${{ needs.plan.outputs.film }}/assets/map
+            ${{ needs.plan.outputs.film }}/assets/letters
+            ${{ needs.plan.outputs.film }}/assets/textures
+          lookup-only: true
+      - if: steps.have.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ${{ needs.plan.outputs.film }}
+            ends-of-the-earth/public/map
+      - if: steps.have.outputs.cache-hit != 'true'
+        working-directory: ${{ needs.plan.outputs.film }}
+        run: |
+          python3 -m venv ~/py && source ~/py/bin/activate
+          pip install -q numpy scipy pillow opencv-python-headless fonttools brotli pyshp
+          bash scripts/assets.sh
+          du -sh assets/*
+      - if: steps.have.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ needs.plan.outputs.things }}
+          path: |
+            ${{ needs.plan.outputs.film }}/assets/map
+            ${{ needs.plan.outputs.film }}/assets/letters
+            ${{ needs.plan.outputs.film }}/assets/textures
+
+  sets:
+    name: Build the sets (${{ matrix.group.name }})
+    needs: [plan, things]
+    if: needs.plan.outputs.apart == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}       # one moment in every set
+    steps:
+      - uses: actions/cache/restore@v4
+        id: have
+        with:
+          key: ${{ needs.plan.outputs.sets }}-${{ matrix.group.name }}
+          path: ${{ needs.plan.outputs.film }}/cache
+          lookup-only: true
+      - if: steps.have.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ needs.plan.outputs.film }}
+      - if: steps.have.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          key: ${{ needs.plan.outputs.things }}
+          path: |
+            ${{ needs.plan.outputs.film }}/assets/map
+            ${{ needs.plan.outputs.film }}/assets/letters
+            ${{ needs.plan.outputs.film }}/assets/textures
+          fail-on-cache-miss: true
+      - if: steps.have.outputs.cache-hit != 'true'
+        working-directory: ${{ needs.plan.outputs.film }}
+        run: |
+          lscpu | grep "Model name"
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends $TOOLS > /dev/null
+          bash lens/build.sh
+          LENS_DETAIL=1 build/lens still /tmp/sets.jpg 90 160 "${{ matrix.group.moments }}"
+          du -sh cache
+      - if: steps.have.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ needs.plan.outputs.sets }}-${{ matrix.group.name }}
+          path: ${{ needs.plan.outputs.film }}/cache
+
+  draw:
+    name: Piece ${{ matrix.piece.n }} (pictures ${{ matrix.piece.from }} to ${{ matrix.piece.to }})
+    needs: [plan, things, sets]
+    if: ${{ !cancelled() && needs.things.result == 'success' && (needs.sets.result == 'success' || needs.sets.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.computers) }}       # leave some for the other films
+      matrix:
+        piece: ${{ fromJSON(needs.plan.outputs.pieces) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ needs.plan.outputs.film }}
+      - uses: actions/cache/restore@v4
+        with:
+          key: ${{ needs.plan.outputs.things }}
+          path: |
+            ${{ needs.plan.outputs.film }}/assets/map
+            ${{ needs.plan.outputs.film }}/assets/letters
+            ${{ needs.plan.outputs.film }}/assets/textures
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"city"')
+        with: { key: "${{ needs.plan.outputs.sets }}-city", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"map"')
+        with: { key: "${{ needs.plan.outputs.sets }}-map", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"wall"')
+        with: { key: "${{ needs.plan.outputs.sets }}-wall", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        if: needs.plan.outputs.apart == 'true' && contains(needs.plan.outputs.groups, '"tunnel"')
+        with: { key: "${{ needs.plan.outputs.sets }}-tunnel", path: "${{ needs.plan.outputs.film }}/cache", fail-on-cache-miss: true }
+      - name: Tools
+        working-directory: ${{ needs.plan.outputs.film }}
+        run: |
+          lscpu | grep "Model name"
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends $TOOLS > /dev/null
+          if [ -f scripts/tools.sh ]; then export OIDN=$(bash scripts/tools.sh); fi      # a film that needs the denoiser
+          bash lens/build.sh & npm ci --no-audit --no-fund --loglevel=error; npx remotion browser ensure > /dev/null; wait
+      - name: Draw, add the words, make the video
+        working-directory: ${{ needs.plan.outputs.film }}
+        env: { WORDS_AT_ONCE: 4 }
+        run: |
+          time bash scripts/piece.sh ${{ needs.plan.outputs.width }} ${{ matrix.piece.from }} ${{ matrix.piece.to }}
+          tail -3 out/${{ needs.plan.outputs.width }}/log/pictures-*.log; ls -la out/${{ needs.plan.outputs.width }}/film
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piece-${{ matrix.piece.n }}
+          path: ${{ needs.plan.outputs.film }}/out/${{ needs.plan.outputs.width }}/film/*.mp4
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  join:
+    name: Join the pieces and add the sound
+    needs: [plan, draw]
+    if: ${{ !cancelled() && needs.draw.result == 'success' && needs.plan.outputs.whole == 'yes' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ needs.plan.outputs.film }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: piece-*
+          merge-multiple: true
+          path: ${{ needs.plan.outputs.film }}/out/${{ needs.plan.outputs.width }}/film
+      - working-directory: ${{ needs.plan.outputs.film }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          bash scripts/join.sh ${{ needs.plan.outputs.width }}
+          for f in out/*.mp4; do ls -la "$f"; bash checks/film.sh "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ needs.plan.outputs.width }}
+          path: ${{ needs.plan.outputs.film }}/out/*.mp4
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
