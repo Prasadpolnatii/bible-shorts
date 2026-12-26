@@ -1,0 +1,128 @@
+{
+  "duration": 57.5,
+  "fps": 30,
+  "marks": {
+    "A": 0.14,
+    "B": 2.98,
+    "C": 5.54,
+    "D": 8.07,
+    "E": 10.49,
+    "F": 13.02,
+    "G": 16.29,
+    "H": 19.49,
+    "I": 23.56,
+    "J": 25.73,
+    "K": 29.14,
+    "L": 31.26,
+    "M": 34.09,
+    "N": 37.25,
+    "O": 40.51,
+    "P": 43.71,
+    "Q": 46.66,
+    "R": 50.29,
+    "S": 52.93,
+    "T": 55.15
+  },
+  "voice": [
+    [
+      "A",
+      0.14,
+      "~What if your depth finder showed you this?"
+    ],
+    [
+      "B",
+      2.98,
+      "~The water is twenty fathoms deep."
+    ],
+    [
+      "C",
+      5.54,
+      "~Moments later, it's only fifteen."
+    ],
+    [
+      "D",
+      8.07,
+      "~The bottom is coming up fast."
+    ],
+    [
+      "E",
+      10.49,
+      "~Both readings are in the Bible."
+    ],
+    [
+      "F",
+      13.02,
+      "~A storm swept Paul's ship away from Crete."
+    ],
+    [
+      "G",
+      16.29,
+      "~For days, they saw neither sun nor stars."
+    ],
+    [
+      "H",
+      19.49,
+      "~On the fourteenth night, around midnight, | the sailors sensed *land."
+    ],
+    [
+      "I",
+      23.56,
+      "~They measured the depth twice."
+    ],
+    [
+      "J",
+      25.73,
+      "~Then they dropped four anchors from the stern."
+    ],
+    [
+      "K",
+      29.14,
+      "~They longed for daylight."
+    ],
+    [
+      "L",
+      31.26,
+      "~But Paul had already told them | what would *happen."
+    ],
+    [
+      "M",
+      34.09,
+      "~He said an angel of God had spoken to him."
+    ],
+    [
+      "N",
+      37.25,
+      "~They would lose the ship, but nobody would die."
+    ],
+    [
+      "O",
+      40.51,
+      "~The ship ran aground and began to break apart."
+    ],
+    [
+      "P",
+      43.71,
+      "~Some swam. | Others rode pieces | of the *wreck."
+    ],
+    [
+      "Q",
+      46.66,
+      "~All two hundred and seventy six made it to shore."
+    ],
+    [
+      "R",
+      50.29,
+      "~That island was Malta."
+    ],
+    [
+      "S",
+      52.93,
+      "~Like, share and subscribe."
+    ],
+    [
+      "T",
+      55.15,
+      "~Now watch those numbers again."
+    ]
+  ]
+}

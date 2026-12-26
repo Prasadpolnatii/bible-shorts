@@ -916,3 +916,78 @@ And you just heard it.
 ### Cover picture
 
 0:35 (the jar breaks in her hands), or 0:01 (the flower before Mount Everest).
+
+---
+
+## 13. Soundings
+
+File: `soundings-1080x1920.mp4` · vertical preview
+
+### YouTube title
+
+Why Did Paul’s Ship Drop FOUR Anchors at Midnight? #Shorts
+
+### Other titles
+
+- Twenty Fathoms. Then Fifteen. The Detail Hidden in Acts 27
+- The Ship Broke Apart. All 276 Survived.
+
+### YouTube description
+
+Twenty fathoms. A little later, fifteen. In the dark, the sailors could tell the seabed was getting closer. They feared rocks ahead and dropped four anchors from the stern.
+
+Paul had already told them they would lose the ship. He also said everyone would live.
+
+Read Acts 27:13–44 and 28:1. Look for the two depth readings in verse 28, then follow the gold line to Malta. Each of the 276 lights represents one person who made it ashore.
+
+What is true, and what is our picture
+
+Acts records both measurements, four anchors, the wreck and the rescue. The modern depth finder is a way to see what those numbers meant. The dotted route is illustrative. The ship, sounding weight and placement of the anchors are our interpretation. The exact wreck site is uncertain.
+
+Map data from Terrain Tiles on AWS Open Data and Natural Earth. Scripture paraphrased from the World English Bible. Original 3D animation, score and sound design by @CalledtoServe with synthetic narration.
+
+Share this with someone who needs hope in a storm. Subscribe for more stories from the Bible.
+
+#Acts27 #Paul #BibleFacts #Malta #Shorts
+
+### YouTube tags
+
+Acts 27, Acts 28, Paul shipwreck, apostle Paul, Malta, Crete, four anchors, twenty fathoms, Bible facts, Bible geography, Mediterranean Sea, Bible animation, Bible stories, Christian shorts, Bible Shorts, faith in a storm, Called to Serve
+
+### AI use
+
+Original code animation and music with synthetic narration.
+
+### Pinned comment
+
+Which detail stayed with you most, the four anchors or the pieces of wood that carried people to shore?
+
+### Instagram title
+
+Four Anchors at Midnight
+
+### Instagram caption
+
+Twenty fathoms. Then fifteen. 🌊
+
+Imagine hearing those numbers in the dark. The seabed is getting closer, and you can’t see what’s ahead.
+
+The sailors dropped four anchors. Paul had already told them they’d lose the ship, but everyone would live.
+
+Some swam. Others held on to pieces of the wreck. All 276 made it to shore.
+
+Watch the lights gather around Malta. Each one stands for a life.
+
+📖 Acts 27:13–44 and 28:1
+
+What is true, and what is our picture
+
+Acts gives the depths, the anchors and the rescue. The depth finder is a modern illustration. The dotted course and ship are imagined. Map data from Terrain Tiles and Natural Earth.
+
+Save this for a hard day. Share it with a friend who could use some hope.
+
+#Acts27 #BibleFacts #Malta #ChristianReels #BibleStories
+
+### Cover picture
+
+The merchant ship in the storm under the words “NIGHT 14”.

@@ -1,0 +1,91 @@
+[
+ {
+  "from": 21.575,
+  "to": 23.15,
+  "words": [
+   {
+    "text": "the",
+    "gold": false,
+    "at": 21.575
+   },
+   {
+    "text": "sailors",
+    "gold": false,
+    "at": 21.65
+   },
+   {
+    "text": "sensed",
+    "gold": false,
+    "at": 21.89
+   },
+   {
+    "text": "land.",
+    "gold": true,
+    "at": 22.19
+   }
+  ]
+ },
+ {
+  "from": 32.54,
+  "to": 33.56,
+  "words": [
+   {
+    "text": "what",
+    "gold": false,
+    "at": 32.54
+   },
+   {
+    "text": "would",
+    "gold": false,
+    "at": 32.68
+   },
+   {
+    "text": "happen.",
+    "gold": true,
+    "at": 32.76
+   }
+  ]
+ },
+ {
+  "from": 44.71,
+  "to": 45.44,
+  "words": [
+   {
+    "text": "Others",
+    "gold": false,
+    "at": 44.71
+   },
+   {
+    "text": "rode",
+    "gold": false,
+    "at": 44.95
+   },
+   {
+    "text": "pieces",
+    "gold": false,
+    "at": 45.23
+   }
+  ]
+ },
+ {
+  "from": 45.49,
+  "to": 46.57,
+  "words": [
+   {
+    "text": "of",
+    "gold": false,
+    "at": 45.49
+   },
+   {
+    "text": "the",
+    "gold": false,
+    "at": 45.71
+   },
+   {
+    "text": "wreck.",
+    "gold": true,
+    "at": 45.83
+   }
+  ]
+ }
+]
