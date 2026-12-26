@@ -72,5 +72,10 @@ bed[i-sr//3:i]*=np.linspace(1,0,sr//3)[:,None]
 bed[i:i+sr]=0
 ping(m['N']+1.64,69);ping(m['N']+2,74)
 bed[-sr//3:]*=np.linspace(1,0,sr//3)[:,None]
+# Make space for the initial consonant of “break” over the cracking timbers.
+start=m["O"]+1.52
+duck=np.exp(-((np.arange(len(bed))/sr-start)/.29)**4)
+bed*=(1-.94*duck[:,None])
+voice*=1+.31*duck
 mix=voice[:,None]+bed*.81
 sf.write(root/'public/audio/mix.wav',np.tanh(mix),sr)

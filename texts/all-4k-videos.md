@@ -2,7 +2,7 @@
 
 @CalledtoServe · YouTube and Instagram · one section for each film in the Drive folder "4K Videos"
 
-- **1 to 6 and 10 to 12** are vertical: upload them as YouTube Shorts and as Instagram Reels.
+- **1 to 6 and 10 to 13** are vertical: upload them as YouTube Shorts and as Instagram Reels.
 - **7 to 9** are horizontal: normal YouTube videos. For 8 and 9, use their short vertical trailers on Instagram.
 - When you upload, YouTube asks about **"AI use"** (under Attributes). The right answer is written with each film. YouTube wants a Yes for AI-made realistic scenes and for AI-made music. A Yes does not limit who sees the video.
 
@@ -921,7 +921,7 @@ And you just heard it.
 
 ## 13. Soundings
 
-File: `soundings-1080x1920.mp4` · vertical preview
+File: `Soundings-1080p.mp4` · 57.5 s · vertical preview
 
 ### YouTube title
 
