@@ -113,10 +113,19 @@ struct Grey : FortDetail {
         Xf e=x*eyesOf(f.P);
         for(int i=0;i<7;i++)oval(e*Tr(0,.085f+.012f*i,-.09f)*Rz((i%2?1:-1)*.19f),{.136f,.046f,.15f},M_LINEN);
         V3 p=e.pt({0,.105f,.066f});gem(Tr(p)*Rx(PI/2),.014f);
+        // Keep the tested flight up to the terrace and land on the tested
+        // guard close-up without inheriting the long track's tangent.
+        Cam k=rideCam(4);
+        if(t>=at("guard")){
+          float v=go(t,at("guard"),at("flash"));
+          Cam a=rideCam(at("guard"));
+          look(s,mix(a.p,k.p,v),mix(a.p+a.f*len(p-a.p),e.T,v),34);
+          w.lamps.push_back({e.pt({-.38f,.32f,.41f}),v3(.21f),.24f});
+        }
         if(t>at("flash")){
           float a=go(t,at("flash"),film(at("jewel")));
-          Cam k=rideCam(at("flash"));
-          look(s,mix(k.p,p+V3{.006f,.001f,.022f},a),mix(k.p+k.f*len(p-k.p),p,a),34);
+          
+          look(s,mix(k.p,p+V3{.006f,.001f,.022f},a),mix(e.T,p,a),34);
           spark(s,p+V3{0,0,.01f},.002f+.009f*bump(a,.08f,.24f,.35f,.6f),4);
           s.g.white=go(a,.974f,1);
         }
@@ -149,6 +158,8 @@ struct Grey : FortDetail {
     s.g.white=1-go(t,film(at("jewel")),film(at("jewel"))+.12f);
     light({-.7f,.55f,.64f},.76f,.17f,.012f);
   }
+  #include "breach.h"
+  #include "siege.h"
   void show(float T,float,Shot& s) override {
     float t=film(T);clockTime=t;
     s.g.colour=0;s.g.shadows=s.g.lights={};s.g.grain=.005f;s.g.contrast=1.24f;s.g.flash=v3(1);
@@ -156,6 +167,7 @@ struct Grey : FortDetail {
     if(T<at("jewel"))flight(s,t,false);
     else if(T<at("camp"))jewels(s,t);
     else if(T>=at("today"))flight(s,t,true);
+    else if(T<at("wake"))siege(s,t,T);
     else die("unfinished shot");
     eye=s.cam.p;
   }
