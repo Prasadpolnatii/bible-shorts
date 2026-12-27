@@ -7,6 +7,7 @@ name: Render a film
 # many may work at once) and push it to main. The film is then under
 # "Artifacts" at the bottom of the run's page for one day.
 # To redraw only some pieces after a change, name them: "only": ["03", "17"]. They are then joined by hand (scripts/join.sh).
+# "words": false draws only the pictures; titles, captions and sound are laid over them later (scripts/lay.sh), so a changed word costs no new picture.
 # When the last pieces of a run sit on slow computers, let the free ones draw parts of them as well: "list": [{"n": "57a", "from": 1888, "to": 1902}, ...].
 on:
   push:
@@ -35,6 +36,7 @@ jobs:
       pieces: ${{ steps.order.outputs.pieces }}
       computers: ${{ steps.order.outputs.computers }}
       whole: ${{ steps.order.outputs.whole }}
+      plain: ${{ steps.order.outputs.plain }}
       things: ${{ steps.keys.outputs.things }}
       sets: ${{ steps.keys.outputs.sets }}
       groups: ${{ steps.keys.outputs.groups }}
@@ -56,7 +58,7 @@ jobs:
           film=$(jq -r .film .github/render.json); width=$(jq -r .width .github/render.json)
           only=$(jq -c '.only // []' .github/render.json); pieces=$(python3 "$film/scripts/split.py" "$(jq -r .pieces .github/render.json)" | jq -c --argjson only "$only" 'if ($only | length) > 0 then map(select(.n as $n | $only | index($n) != null)) else . end')
           list=$(jq -c '.list // []' .github/render.json); if [ "$list" != "[]" ]; then pieces=$list only=list; fi
-          { echo "computers=$(jq -r '.computers // 10' .github/render.json)"; echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; } | tee -a "$GITHUB_OUTPUT"
+          { echo "computers=$(jq -r '.computers // 10' .github/render.json)"; echo "film=$film"; echo "width=$width"; echo "pieces=$pieces"; echo "whole=$([ "$only" = "[]" ] && echo yes || echo no)"; echo "plain=$(jq -r 'if .words == false then 1 else 0 end' .github/render.json)"; } | tee -a "$GITHUB_OUTPUT"
       - name: A place for the finished pieces
         env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release view render-${{ github.run_id }} > /dev/null 2>&1 || gh release create render-${{ github.run_id }} --prerelease --target ${{ github.sha }} --title "Pieces of render ${{ github.run_id }}" --notes "Made by the render workflow. Delete with scripts/clean_github.sh when the film is finished."
@@ -193,7 +195,7 @@ jobs:
           bash lens/build.sh & npm ci --no-audit --no-fund --loglevel=error; npx remotion browser ensure > /dev/null; wait
       - name: Draw, add the words, make the video
         working-directory: ${{ needs.plan.outputs.film }}
-        env: { WORDS_AT_ONCE: 4 }
+        env: { WORDS_AT_ONCE: 4, PLAIN: "${{ needs.plan.outputs.plain }}" }
         run: |
           time bash scripts/piece.sh ${{ needs.plan.outputs.width }} ${{ matrix.piece.from }} ${{ matrix.piece.to }}
           tail -3 out/${{ needs.plan.outputs.width }}/log/pictures-*.log; ls -la out/${{ needs.plan.outputs.width }}/film
@@ -211,7 +213,7 @@ jobs:
   join:
     name: Join the pieces and add the sound
     needs: [plan, draw]
-    if: ${{ !cancelled() && needs.draw.result == 'success' && needs.plan.outputs.whole == 'yes' }}
+    if: ${{ !cancelled() && needs.draw.result == 'success' && needs.plan.outputs.whole == 'yes' && needs.plan.outputs.plain != '1' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

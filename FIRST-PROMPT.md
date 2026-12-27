@@ -2,11 +2,23 @@
 
 Open this repository in Codex and send one of these.
 
+## The next film: ONE CLAP
+
+```
+Read ONE-CLAP-prompt-for-Codex.md from the first line to the last before you write any code. It is the complete order for our next film, ONE CLAP. It is pure history, no Bible.
+
+1. Build it from the folder on-the-wall in this repository. It is our newest engine. If that folder is missing, stop and tell me. Do not write a new renderer and do not copy soundings.
+2. Keep the story, the words, the shots, the cameras and the three tested code files exactly as written.
+3. Work gate by gate (chapter 12). Do only G0 and G1 now. Then show me your test pictures next to ONE-CLAP-reference-pictures.jpg, with an honest score for each one, and stop. Wait for my OK.
+4. Stop again at G3, G4, G5 and G6 and show me the pictures before you go on.
+5. No 4K before I write "render 4K". Give me all times in IST.
+```
+
 ## The first time
 
 ```
-Read AGENTS.md, then golden-thread/README.md, golden-thread/src/score.json, golden-thread/lens/shots.h and golden-thread/src/Words.tsx.
-Set up golden-thread on this computer as AGENTS.md describes, build the engine, and draw three small stills at 1.5, 14.6 and 35.2 seconds.
+Read AGENTS.md, then on-the-wall/README.md, on-the-wall/src/score.json, on-the-wall/lens/shots.h and on-the-wall/src/Words.tsx.
+Set up on-the-wall on this computer as AGENTS.md describes, build the engine, and draw three small stills at 5.6, 22.0 and 56.0 seconds.
 Show me the stills and tell me in short sentences how a film is built here. Do not start a render on GitHub.
 ```
 

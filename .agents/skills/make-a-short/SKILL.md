@@ -5,10 +5,11 @@ description: Make a new @CalledtoServe Bible Short from idea to finished 4K film
 
 # Make a Short
 
-Read `AGENTS.md` first: its rules decide. Work through these steps in order.
+Read `AGENTS.md` first: its rules decide. If there is a brief for the film (`*-prompt-for-Codex.md`), read it to the end: story, facts, words,
+shots and gates are then already decided. Work through these steps in order.
 
 ## 1. Idea
-Find a real thing millions know, and a true, little-known link from it to the Bible. Test it with four questions: Does the first
+Find a real thing millions know, and a true, little-known link from it to the Bible (or, if the user orders plain history, a true story hardly anybody knows). Test it with four questions: Does the first
 picture stop a thumb? Is the link true? Is there a journey for a map? What single picture idea carries the whole film? Do not repeat a
 story, a map style or a main effect of the films in this repository.
 
@@ -22,8 +23,9 @@ means a new idea.
 - Make a table: time, camera, hook, transition. No gap over 5 seconds.
 
 ## 4. Voice
-Write the lines into `audio/narrate.py`, speak them with the fixed narrator, then `hear.py` and `voice.py`. Check that every word is
-heard. Now set the final times: picture follows voice.
+Passages of two or three sentences into `audio/casting.json`, about 30 takes of each on GitHub's computers, choose the calmest clear take
+(`audio/narrate.py`), then `score.py` and `voice.py`. Never stretch or hurry him. Check that every word is heard and `checks/natural.py`
+passes. The film's clock follows the voice; the cameras keep the clock of the stage.
 
 ## 5. Map and sets
 Real heights, coasts and rivers (`map/build_map.py`), in a style no film here has used. Then one header per set in `lens/`. Look at

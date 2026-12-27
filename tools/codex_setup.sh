@@ -2,9 +2,9 @@
 # Make a Codex cloud computer (Debian 13) ready: engine tools, Python, the narrator's voice, the engine, the titles.
 # Safe to run again: what is already there is kept. The first time takes several minutes.
 #
-#   bash tools/codex_setup.sh && source /workspace/scratch/golden-env.sh
+#   bash tools/codex_setup.sh [FILM] && source /workspace/scratch/golden-env.sh        # FILM: the folder you work in, on-the-wall if not given; run it again when you change the film
 set -euo pipefail
-root=$(cd "$(dirname "$0")/.." && pwd); film=$root/golden-thread; base=${SCRATCH:-/workspace/scratch}; sys=$base/golden-tools
+root=$(cd "$(dirname "$0")/.." && pwd); film=$root/${1:-on-the-wall}; base=${SCRATCH:-/workspace/scratch}; sys=$base/golden-tools
 mkdir -p "$sys"/{lists/partial,archives/partial}
 export UV_HTTP_TIMEOUT=600 HF_HUB_DISABLE_XET=1 HF_HUB_DOWNLOAD_TIMEOUT=600 OMP_NUM_THREADS=2
 for tool in uv gh ffmpeg ffprobe g++ node npm curl; do command -v "$tool" > /dev/null || { echo "missing: $tool"; exit 1; }; done
