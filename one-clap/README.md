@@ -2,7 +2,43 @@
 
 Golconda Fort, India, 1687. A historical short in progress for @CalledtoServe.
 
-The [film order](../ONE-CLAP-prompt-for-Codex.md) governs this build. The [G1 pictures](review/G1) include the [approved landscape study](review/G1/revised). The audio is a G2 review. The inherited movie director and title components await G3 approval to begin picture work.
+The [film order](../ONE-CLAP-prompt-for-Codex.md) governs this build. The [G1 pictures](review/G1) include the [approved landscape study](review/G1/revised). [Watch G3](review/G3/ONE-CLAP-G3.mp4) · [Scored pictures](review/G3/pictures.jpg) · [Review notes](review/G3/README.md) · [Timeline](review/G3/timeline.jpg)
+
+## G3 · Awaiting picture review
+
+The grey film runs for 80 seconds at 270 × 480, 30 fps. This is a rebuild from `9b4c36c`. The saved [G2 source mix](public/audio/mix.wav) is unchanged. The original G2 export script reproduces the [approved G2 review](review/G2/ONE-CLAP-G2.mp3) byte for byte. G3 uses its 48 kHz WAV master throughout. The MP4 uses AAC for playback. The local MOV contains the exact PCM samples of that master.
+
+The original score, word times and three tested headers remain intact. The derived picture clock adds 0.45 seconds to the jewel stage before the camp. The stage span is now 5.25 seconds over 6.5625 seconds of film, or 0.8×. The camera rests on the vacated settings for the final 0.45 seconds of that interval while the stones keep rolling. The tested sound flight covers 896.31 m in 2.61 s. After the terrace, the guard shot eases to the tested close-up position to prevent the long track's tangent from swinging behind him.
+
+The project lens draws simple grey geometry with a directional key and fill. The three sets in chapter 18 supply the flight, map and animal forms. Remotion supplies the title and word layer. For this blocking pass, the torch ring is compressed to fit the frame, the climbers and followers are proxies, and the orbit and return titles are screen overlays. The short dissolves are temporary joins. The object matches, clothing, facial motion, crowds and animal movement need picture review. No G4 or 4K render has been started.
+
+### G3 measurements
+
+The MP4 decodes to 2,400 pictures, and the mean absolute change across the loop is 1.203/255. There were no alternating pairs or isolated frame jumps. The freeze detector flagged short holds on the scales, door, horse, shield and hand. The dark transition from the door to the eye includes 0.27 s of black at 45.43 s. The soundtrack measures −15.0 LUFS integrated with a −2.3 dBTP peak. The G2 master and the local MOV have identical decoded audio samples. These are signal measurements. No listening test or independent silent-viewer test was performed.
+
+### Reproduce G3 locally
+
+Run from `one-clap/` with the project's compiler, Embree 4, OIDN, ffmpeg, Chromium, Node and Python environment. The working directories under `out/` and `cache/` are local. The review outputs are saved in Git.
+
+```sh
+source /workspace/scratch/golden-env.sh
+export OIDN=$(bash scripts/tools.sh "$OIDN")
+export REMOTION_BROWSER_EXECUTABLE=/usr/bin/chromium
+npm ci
+bash scripts/assets.sh
+bash scripts/grey.sh build
+bash scripts/grey.sh words
+bash scripts/grey.sh frames 0 2399
+bash scripts/grey.sh finish
+python3 scripts/g3_review.py
+python3 checks/order.py
+bash checks/film.sh out/grey.mp4
+python3 checks/steps.py out/grey.mp4
+```
+
+Repeat the frames command after an interruption. It skips existing JPEGs. Move any incomplete or outdated frames out of `out/pics/` first and use the same command with the affected first and last frame numbers. When changing a cached model, give it a fresh cache name. The `finish` command validates both sequences and checks the exported picture count, dimensions, timing, loop and audio against G2. The scored images are extracted from the actual MP4.
+
+The review uses `lens/g3.cpp` and `scripts/grey.sh` only. The inherited full-resolution movie plan is outside this gate.
 
 ## What is true, and what is our picture
 
@@ -127,7 +163,7 @@ The branch workflow recorded 30 complete takes for each of the 13 updated passag
 
 Twelve passages use one complete take each. E1 combines the first two sentences of E1-91 and the last sentence of E1-90. Both were recorded as complete passages. The slowest complete E1 measured 16.508 letters/s. The join is in the existing pause after “water”, at mel columns 200 and 178 respectively, producing 16.216 letters/s. The system adds quiet columns between sentences, leaves every spoken column intact and synthesizes the passage in one piece. The selected spectrograms are in `audio/takes/parts`. To reproduce the selection from the original release, extract the takes into a separate directory, run `checks/natural.py --cast DIR` in the voice environment, then `audio/comp.py DIR COMBINED`, `checks/natural.py --cast COMBINED` and `audio/choose.py DIR COMBINED`.
 
-The score uses the two supplied themes in D Keeravani and the hand rhythm at 96 bpm. The dry three-burst clap has six darkening echoes under the dome. The musical bed drops away on “nobody”. A single drop follows “clapped”. The reading lasts 128 beats, exactly 80 seconds. No G3 frames have been drawn.
+The score uses the two supplied themes in D Keeravani and the hand rhythm at 96 bpm. The dry three-burst clap has six darkening echoes under the dome. The musical bed drops away on “nobody”. A single drop follows “clapped”. The reading lasts 128 beats, exactly 80 seconds. This was the audio checkpoint before picture work began.
 
 ### Rebuild the sound
 

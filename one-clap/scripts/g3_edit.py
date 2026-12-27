@@ -45,6 +45,10 @@ for i in range(frames):
         cut,k=joins[i]
         prev,after=(p,picture(cut)) if i<cut else (picture(cut-1),p)
         p=cv2.addWeighted(prev,1-k,after,k,0)
+    # The last six frames settle onto the opening exposure and dust pattern.
+    if i>=frames-6:
+        k=(i-frames+7)/6
+        p=cv2.addWeighted(p,1-k,picture(0),k,0)
     text=overlay(i)
     alpha=text[:,:,3:4].astype(np.float32)/255
     # Let the last watermark leave with the caption. Frame zero has no text.

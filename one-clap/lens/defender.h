@@ -102,7 +102,8 @@ void leap(Shot& s,float t){
   w.lamps.push_back({seat.pt({-1.14f,2.18f,1.2f}),v3(4.2f),.43f});
   w.lamps.push_back({seat.pt({.68f,1.8f,-1.12f}),v3(2.85f),.28f});
   if(b<0)for(int i=0;i<12;i++){
-    float x=(i%2?1:-1)*(1.24f+.55f*(i/4));
+    float lane=go(b,-3.74f,-2.35f)*(1-go(b,-1.42f,-.63f));
+    float x=(i%2?1:-1)*(1.24f+.55f*(i/4)+3.1f*(1-lane));
     tiny(Tr(x,0,-d-1.7f-i*.51f)*Rz(.065f*sinf(18*t+i)),M_DARKSTONE);
   }
   for(int i=0;i<200;i++){
@@ -114,6 +115,7 @@ void leap(Shot& s,float t){
   }
   for(int i=0;i<14;i++){
     float a=(i+.25f)*TAU/14;V3 q=hv(i,26);
+    if(b<0 && cosf(a)<-.65f)continue;
     Xf x=Tr(5.6f*sinf(a),0,5.6f*cosf(a))*Ry(a+PI)*Rz(.36f*(q.y-.5f));
     tiny(x);rod(x.pt({.28f,.65f,0}),x.pt({.36f,2.56f,.55f+q.x}),.026f,M_METAL);
     shield(x*Tr(-.27f,1+.44f*q.z,.36f));
@@ -126,7 +128,9 @@ void leap(Shot& s,float t){
   float run=go(b,-3.74f,-2.05f),orbit=go(b,0,3.4f);
   float angle=rad(-240+300*orbit),r=mix(5.2f,3,orbit);
   V3 e=mix(V3{1.9f,.4f,-.92f},V3{0,1.4f,-7},run);
-  e=mix(e,{r*sinf(angle),.8f+1.3f*orbit,r*cosf(angle)},rise);
+  // Stay in the throat of the arch until the camera has cleared it.
+  float sweep=go(b,-.24f,0);
+  e=mix(e,{r*sinf(angle),.8f+1.3f*orbit,r*cosf(angle)},sweep);
   look(s,base.pt(e),base.pt({0,.81f+.69f*run+.17f*rise,0}),74);
   float sun=go(t,cue("dawn")-.39f,cue("dawn"));s.g.white=sun;
   if(sun>0)spark(s,s.cam.p+s.cam.f+s.cam.u*.24f,sun*.27f,3);

@@ -15,7 +15,9 @@ data=json.loads(Path('src/score.json').read_text())
 clock=json.loads(Path('out/g3-clock.json').read_text())
 assert clock['marks']==data['marks'] and clock['stage']['hold']==.45
 assert abs(clock['stage']['camp']-clock['stage']['jewel']-5.25)<1e-6
-ref,sr=sf.read(wav,dtype='float32')
+master=Path('out/ONE-CLAP-G2.wav')
+assert hashlib.sha256(master.read_bytes()).hexdigest()=='928be7ef27915e8d663acc4195378b5718704d44c881a8d99c39ffdee7927cd8'
+ref,sr=sf.read(master,dtype='float32')
 assert sr==48000 and ref.shape==(3840000,2)
 i=round(sr*data['ends']['G1'])
 assert not ref[i:i+round(.83*sr)].any() and ref[i+round(.83*sr):i+sr].any()

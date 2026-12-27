@@ -127,7 +127,7 @@ struct Grey : FortDetail {
           
           look(s,mix(k.p,p+V3{.006f,.001f,.022f},a),mix(e.T,p,a),34);
           spark(s,p+V3{0,0,.01f},.002f+.009f*bump(a,.08f,.24f,.35f,.6f),4);
-          s.g.white=go(a,.974f,1);
+          s.g.white=go(t,film(at("jewel"))-.107f,film(at("jewel")));
         }
       }
     }
