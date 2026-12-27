@@ -1,7 +1,7 @@
 // The mine is a cutaway. The camp stays screen right, away from the foundation.
 void mine(Shot& s,float t){
   float a=t-cue("tunnel"),wet=go(t,at("water"),at("water")+.8f),b=t-at("blast");
-  light({-.36f,.45f,.8f},.085f,.025f,.047f);
+  light({-.36f,.45f,.8f},.23f,.077f,.026f);
   cube(Tr(0,4.6f,0),{3,7.1f,1});
   for(int i=-3;i<=3;i++)cube(Tr(i*.86f,12,0),{.23f,.58f,1});
   cube(Tr(0,-1.52f,0),{54,1.52f,1},M_DARKSTONE);
@@ -43,14 +43,15 @@ void mine(Shot& s,float t){
     for(int i=0;i<220;i++){
       V3 q=hv(i,43);
       V3 p={4+b*57*q.x,-4+14*q.y*b-4.9f*b*b,1+q.z*b};
-      if(i%4) spark(s,p,.04f+q.z*.15f,2);else cube(Tr(p)*Rz(17*b+i),{.32f,.06f,.05f},M_WOOD);
+      if(i%4) spark(s,p,.09f+q.z*.28f,7);else cube(Tr(p)*Rz(17*b+i),{.32f,.06f,.05f},M_WOOD);
     }
+    w.lamps.push_back({{4+b*47,-3.6f,3},v3(190),2});
     s.g.white=.95f*(1-go(b,.095f,.28f));
   }
   float close=go(a,1.2f,3.48f),follow=bump(b,-2.4f,-1.78f,-1.2f,-.66f);
-  V3 target=mix(V3{-.4f-close,-2-2.06f*close,0},V3{fuse,-4.55f,0},follow);
+  V3 target=mix(V3{-.45f-1.55f*close,-3.39f-.67f*close,0},V3{fuse,-4.55f,0},follow);
   target.x+=rush*34;target.y+=rush*5;
-  look(s,target+V3{0,.36f+12*rush,16-8*close-4*follow+15*rush},target,52);
+  look(s,target+V3{0,.36f+12*rush,13-4.6f*close-4*follow+15*rush},target,52);
 }
 // Normalised hand pointing in +Z. Use the project's skinned arm and finger bones.
 void hand(Xf x,int grip=0){
@@ -114,19 +115,19 @@ void betrayal(Shot& s,float t){
     rod({x-.21f,1,.097f},{x+.39f,1,.097f},.034f,M_STEEL);
     for(int i:{-1,1})cube(Tr(i*.17f,1,.102f),{.028f,.066f,.05f},M_METAL);
     rod({x,1,.1f},{x,1,.18f},.021f,M_GOLD);
-    V3 p={x+.053f,1.057f,.19f};
-    hand(Tr(p+V3{.118f,.028f,.004f})*Ry(-PI/2)*Rz(-.22f));
-    oval(Tr(p),{.023f,.026f,.023f},M_GOLD);gem(Tr(p+V3{0,0,.023f})*Rx(PI/2),.016f);
+    V3 p={x+.031f,1.062f,.202f};
+    hand(Tr(p+V3{.098f,.02f,.004f})*Ry(-PI/2)*Rz(-.22f));
+    oval(Tr(p),{.023f,.026f,.023f},M_GOLD);gem(Tr(p+V3{0,.008f,.028f})*Rx(PI/2),.016f);
     w.lamps.push_back({p+V3{-.1f,.12f,.16f},v3(.018f),.05f});
     float k=go(a,-.08f,.52f);look(s,p+V3{0,.03f,.084f+.82f*k},mix(p,{-.04f,1,0},k),52);
   }else{
     put(model("gatehall",[&]{return hall(.09f);}),{});
-    floor(0,M_DARKSTONE);
+    floor(.013f,M_DARKSTONE);
     cube(Tr(0,4,.05f),{3,4,.08f},M_WOOD);
     float open=go(a,1.69f,3.6f),shadows=go(t,at("hush")+.69f,cue("wake"));
     cube(Tr(0,.825f,-.042f),{.375f,.825f,.027f},M_BLACK);
     cube(Tr(-.28f,.825f,-.09f),{.015f+.096f*open,.825f,.01f},M_SNOW);
-    cube(Tr(-.28f,.003f,-5.2f)*Ry(.024f),{.012f+.116f*open,.002f,5.2f},M_SNOW);
+    cube(Tr(-.28f,.018f,-5.2f)*Ry(.024f),{.012f+.116f*open,.002f,5.2f},M_SNOW);
     for(int i=0;i<4;i++)tiny(Tr(2.3f-4*shadows+i*.6f,0,-3-i)*Ry(-1.3f),M_BLACK);
     look(s,rideCam(0).p,{0,1,0},66);
     s.g.fade=.99f*shadows;

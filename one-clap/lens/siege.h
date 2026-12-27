@@ -51,12 +51,13 @@ void battery(Shot& s,float t){
     for(int i=0;i<60;i++){V3 r=hv(i,23);oval(Tr(3*(r.x-.5f),.1f+.23f*r.y,-179.5f+1.6f*r.z),v3(.102f),M_METAL);}
     for(int i=0;i<75;i++){
       V3 r=hv(i,18);oval(Tr((r.x-.5f)*33,13*r.y,-180),{.18f,.16f,.02f},M_DARKSTONE);
-      if(b>.9f){float d=b-.9f;cube(Tr((r.x-.5f)*d*9,6.2f+5*d*r.y-5*d*d,-179.94f+d*5*r.z)*Ry(i+5*d),v3(.1f*r.z),M_STONE);}
+      if(b>.9f){float d=b-.9f;oval(Tr((r.x-.5f)*d*9,6.2f+5*d*r.y-5*d*d,-179.94f+d*5*r.z)*Ry(i+5*d),{.084f*r.z,.044f,.052f},M_STONE);}
     }
     float pull=go(b,.9f,1.99f);
     look(s,p+V3{1.8f*pull,.25f+3*pull,1.2f+10*pull},p+V3{0,.1f+5*pull,0},58);
     s.g.white=.94f*(1-go(b,.06f,.14f))+.55f*bump(b,.87f,.93f,1,1.43f);
     s.g.fade=.7f*go(b,1.68f,2);
+    s.haze.thick+=.21f*bump(b,.91f,1.07f,1.11f,1.7f);
   }
 }
 void dog(float bark,Xf x,bool collar){
@@ -74,20 +75,21 @@ void alarm(Shot& s,float t){
   light({.5f,.46f,-.85f},.27f,.04f,.076f);
   s.haze.thick=.009f;s.haze.col=v3(.036f);
   if(b<-.57f){
+    w.lamps.push_back({{0,3+6*a,2.3f},v3(.85f),.54f});
     floor(0);cube(Tr(0,7,-2),{26,7,2});
     for(int i=-1;i<=1;i++){
       float x=i*2.1f;
       for(int j:{-1,1})rod({x+.31f*j,0,1.25f},{x+.31f*j,15,.27f},.036f,M_CLOTH);
       for(int l=0;l<44;l++)rod({x-.3f,l*.34f,1.25f-l*.022f},{x+.3f,l*.34f,1.25f-l*.022f},.026f,M_CLOTH);
       for(int l=0;l<2;l++){
-        float y=1.36f+a*2.55f-l*2.5f-abs(i)*.82f,z=1.63f-y*.065f;
+        float y=1.28f+a*3.76f-l*2.5f-abs(i)*.82f,z=1.81f-y*.065f;
         Xf p=Tr(x,y-1.6f,z);tiny(p);
         oval(Tr(x,y,z),{.19f,.14f,.18f},M_LINEN);
         for(int j:{-1,1})rod({x+.18f*j,y-.21f,z},{x+.28f*j,y+.32f+.18f*j*sinf(13*a),z-.39f},.066f,M_SKIN);
       }
     }
     float y=mix(2,15.2f,sat(a/2.1f));
-    look(s,{0,y,1.56f-a*.32f},{0,0,1.52f-a*.32f},68,{0,0,-1});
+    look(s,{0,y,2.06f-a*.19f},{0,0,1.06f-a*.19f},68,{0,0,-1});
   }else if(b<.62f||b>=2.2f){
     bool award=b>=2.2f;
     floor(0,M_STONE);float u=award?b-2.2f:b;
@@ -95,8 +97,8 @@ void alarm(Shot& s,float t){
     float bark=award?.72f*bump(u,.55f,.9f,1.2f,1.59f):b<0?0:powf(max(0.f,sinf(b*PI/.38f)),2);
     if(award){light({.7f,.54f,.44f},.9f,.25f,.72f);oval(Tr(0,.03f,0),{.56f,.085f,.51f},M_VELVET);}
     dog(bark,Tr(0,award?.108f:0,0)*Ry(.58f+.13f*sinf(3*u)),award);
-    if(!award)w.lamps.push_back({{.7f,1,.6f},v3(.38f),.3f});
-    look(s,{- .28f+u*.16f,.61f,award?1.64f:1.13f},{.12f,.52f,.2f},46);
+    if(!award)w.lamps.push_back({{.7f,1,.6f},v3(.54f),.3f});
+    look(s,{- .28f+u*.16f,.61f,award?1.64f:1.13f},{.06f,.53f,.2f},46);
   }else{
     floor(0,M_DARKSTONE);
     put(model("circle",[]{vector<V3> v;for(int i=0;i<=80;i++)v.push_back({58*sinf(i*TAU/80),0,81*cosf(i*TAU/80)});

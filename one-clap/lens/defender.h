@@ -42,7 +42,11 @@ void awake(Shot& s,float t){
     oval(iris,{.006f,.006f*open+.0001f,.0016f},M_DARKSTONE);
     oval(iris*Tr(0,0,.001f),{.003f,.003f*open+.00005f,.001f},M_BLACK);
     for(int i:{-1,1})oval(iris*Tr(i*.0012f,.001f,.002f),v3(.00051f*open+.00001f),M_FLAME);
-    oval(Tr(0,.014f,.008f)*Rz(-.18f),{.027f,.0027f,.002f},M_BLACK);
+    for(int i=-32;i<=32;i++){
+      float u=i/32.f,curve=sqrtf(1-u*u);
+      oval(Tr(u*.021f,.008f*open*curve,.0125f),{.00064f,.00061f,.0005f},M_BLACK);
+      oval(Tr(u*.022f,.013f+.003f*curve-.002f*u,.009f)*Rz(-.33f),{.0018f,.0016f*curve+.0001f,.001f},M_BLACK);
+    }
     look(s,{.004f,.003f,.09f-.021f*open},{0,0,.009f},49);s.g.fade=1-go(a,0,.22f);
   }else if(b<-.26f){
     cube(Tr(0,.87f,0),{.036f,.87f,.036f},M_WOOD);
@@ -53,14 +57,14 @@ void awake(Shot& s,float t){
     look(s,{.3f+b*.6f,1.36f,2.21f},{0,1.27f,0},51);
   }else if(c<-.21f){
     Xf x=Tr(0,1.1f,0)*Rz(-.29f+.7f*go(b,0,.36f));sword(x);
-    hand(x*Tr(.128f,-.088f,.03f)*Ry(-1.39f),2);
+    hand(x*Tr(.09f,-.088f,.027f)*Ry(-1.39f),2);
     look(s,{.15f,1.21f,.7f},{0,1.13f,0},53);
   }else if(c<.48f){
     shield(Tr(0,1.33f,.36f*go(c,-.21f,.46f))*Ry(c+.15f));
     look(s,{-.13f,1.38f,1.41f},{0,1.33f,0},55);
   }else{
     horse({},.26f);hand(Tr(.11f,1.69f,.3f)*Ry(-.37f),1);
-    look(s,{1.37f,1.56f,.45f},{0,1.55f,.42f},55);
+    look(s,{1.72f,1.56f,.45f},{0,1.55f,.42f},55);
     sword(Tr(-.77f+1.54f*go(t,cue("ride")-.37f,cue("ride")),1.25f,.36f)*Ry(1.5f));
   }
 }
@@ -69,7 +73,18 @@ void rider(Xf x,float rise){
   f.P.lf={.315f,.18f,.16f};f.P.rf={-.315f,.18f,.16f};
   f.P.lh={.38f,1.21f,.48f};f.P.rh={-.42f,1.84f,.1f};f.rh=f.lh=2;
   f.P.settle({0,0,1},{0,-.2f,-1});
-  human(*this,"lari",f,x,x,72,true,false);
+  // Short split riding coat instead of the full-length court tunic.
+  auto& coat=model("riding-coat",[&]{cloth::Cut c;c.length=.717f;c.hem=.32f;return cloth::tunic(f.P,.014f,c);});
+  put(coat,x);
+  put(model("rider-belt",[&]{return cloth::belt(f.P,coat.m);}),x);
+  heads().place(*this,3,f.m,x*eyesOf(f.P),x*eyesOf(f.P),3,.68f,false);
+  for(bool left:{true,false}){
+    put(model(left?"rider-left":"rider-right",[&]{return handOf(f.P,left,2,9,2);}),x);
+    float side=left?1:-1;
+    V3 hip=x.pt({side*.09f,.93f,0}),knee=x.pt({side*.31f,.6f,.27f}),ankle=x.pt({side*.305f,.22f,.07f});
+    rod(hip,knee,.094f,M_DARKSTONE);rod(knee,ankle,.061f,M_WOOD);
+    oval(Tr(ankle),{.062f,.058f,.133f},M_BLACK);
+  }
   sword(x*Tr(palmOf(f.P,false)+V3{0,.065f,0})*Rx(-.42f-.44f*rise)*Rz(.19f));
   shield(x*Tr(palmOf(f.P,true))*Ry(.84f));
 }
@@ -77,7 +92,7 @@ void leap(Shot& s,float t){
   float b=t-cue("still"),rise=go(b,-.48f,0),d=max(0.f,-b)*16;
   float gait=fract(min(b,0.f)*2+.34f);
   light({-.73f,.43f,.65f},.25f,.053f,.021f);
-  floor(0,M_DARKSTONE);
+  floor(.023f,M_DARKSTONE);
   put(model("gatehall",[&]{return hall(.09f);}),Tr(0,0,9));
   float bob=.04f*sinf(gait*TAU);
   Xf base=Tr(0,.56f*rise,-d);
@@ -121,7 +136,19 @@ void morning(Shot& s,float t){
   light({.82f,.34f,.24f},1.15f,.29f,.91f);
   s.g.white=1-go(a,0,.39f);floor(0,M_SAND);
   put(model("palm",[]{return City::palm(3);}),Tr(-.78f,0,-2.74f));
-  horse(Tr(1,.01f,-1.57f)*Ry(-1.08f)*Sc(1,1+.006f*sinf(4*t),1),.28f);
+  Xf rest=Tr(.82f,0,-1.57f)*Ry(-1.08f)*Sc(1,1+.006f*sinf(4*t),1);
+  // Keep the tested body. The standing horse bears weight on all four feet.
+  put(model("at-rest",[]{
+    auto m=shape([](V3 p){return max(.907f-p.y,horseAt(p,0));},{{-.5f,.86f,-1.2f},{.5f,2.24f,1.55f}},.021f,
+      [](V3 p){uint8_t mat;horseAt(p,0,&mat);return mat;});
+    for(auto& p:m.p)if(p.z>.54f)p.y-=.66f*(p.z-.54f);
+    return m;
+  }),rest);
+  for(int j:{-1,1})for(int k:{-1,1}){
+    V3 a=rest.pt({.14f*j,1.09f,.51f*k-.09f}),b=rest.pt({.135f*j,.51f,.52f*k-.14f+.045f*j}),c=rest.pt({.15f*j,.064f,.52f*k-.09f+.065f*j});
+    rod(a,b,.077f,M_CAMEL);rod(b,c,.039f,M_CAMEL);oval(Tr(c),{.085f,.066f,.062f},M_BLACK);
+  }
+  oval(rest*Tr(0,.85f,-.897f)*Rx(.23f),{.076f,.56f,.054f},M_BLACK);
   Xf x=Tr(0,.076f,0)*Rx(-PI/2);
   shield(x,true);sword(Tr(.43f,.045f,-.61f)*Rx(PI/2));
   float close=go(b,-.2f,.64f);
@@ -135,13 +162,13 @@ void morning(Shot& s,float t){
   }
   bends.s[0]=.35f;
   Xf from;from.X=arm_.F0;from.Y=arm_.A0;from.Z=-arm_.N0;from.T=arm_.wr;
-  Xf wrist=Ry(PI)*undo(from)*arm_.rest[Arm::WRIST];
-  Xf origin=Tr(.135f,.037f+.03f*close,.56f)*Ry(.09f);
+  Xf wrist=Ry(PI)*Rx(PI/2)*undo(from)*arm_.rest[Arm::WRIST];
+  Xf origin=Tr(.106f,.031f+.016f*close,.56f)*Ry(.09f);
   put(fresh("alive",arm_.mesh(bends,wrist,{.28f,.03f,0},{.55f,.055f,0},false,2,.33f,M_HAND)),origin*wrist);
   rod(origin.pt({.09f,0,0}),origin.pt({.55f,.01f,0}),.068f,M_LINEN);
   float k=go(a,.74f,2.85f),h=go(a,3.4f,4.64f);
-  V3 cam=mix(V3{-.32f,.47f,4.15f},V3{.05f,.96f,.45f},k);
-  V3 to=mix(V3{.12f,1.92f,-1.4f},V3{0,.01f,0},k);
+  V3 cam=mix(V3{-.32f,.47f,4.85f},V3{.05f,.96f,.45f},k);
+  V3 to=mix(V3{.12f,2.1f,-1.4f},V3{0,.01f,0},k);
   look(s,mix(cam,{.02f,.29f,.86f},h),mix(to,{.024f,.035f,.54f},h),57);
 }
 void honour(Shot& s,float t){
