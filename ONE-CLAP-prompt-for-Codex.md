@@ -65,12 +65,14 @@ Every chapter begins with the word ONE. The viewer starts to count and stays for
 
 ## 3. The facts, how sure they are, and how we say them
 
-Main source: T. W. Haig, *Historic Landmarks of the Deccan* (1907), chapter 11, https://en.wikisource.org/wiki/Historic_Landmarks_of_the_Deccan/Chapter_11 (public domain; it follows the chronicler Khafi Khan). Also https://en.wikipedia.org/wiki/Siege_of_Golconda , https://en.wikipedia.org/wiki/Golconda , https://en.wikipedia.org/wiki/Golconda_diamonds . Open them and check every line again before you record.
+Main source: T. W. Haig, *Historic Landmarks of the Deccan* (1907), chapter 11, https://en.wikisource.org/wiki/Historic_Landmarks_of_the_Deccan/Chapter_11 (public domain; it follows the chronicler Khafi Khan). Also https://en.wikipedia.org/wiki/Siege_of_Golconda , https://en.wikipedia.org/wiki/Golconda , https://en.wikipedia.org/wiki/Golconda_diamonds . The producer checked the chapter 3 quotations against the pages on 27 December 2026.
+
+S. Lane-Poole, *Aurangzib* (1893), chapter 11, corroborates the bribe. “money and promises at last won the day”. The officer “had charge of a postern gate, and admitted the enemy”.
 
 | What we tell | What the source says | How sure |
 | --- | --- | --- |
 | A clap under the dome of the gate is heard at the pavilion on the hill, almost a kilometre away; it served as a warning | repeated by India's tourism office and Wikipedia ("almost a kilometre"); **no measured study found** | well known, visitors try it every day; that it was used as an alarm is tradition. Say so in the description |
-| The world's most famous diamonds came from the mines of this kingdom | Koh-i-Noor, Hope and Regent are all called Golconda diamonds; the mine of Kollur lies on the river Krishna | good for Hope and Regent; for the Koh-i-Noor it is the usual opinion, not proven |
+| Some of the world's most famous diamonds came from the mines of this kingdom | Koh-i-Noor, Hope and Regent are all called Golconda diamonds; the mine of Kollur lies on the river Krishna | good for Hope and Regent; for the Koh-i-Noor it is the usual opinion, not proven |
 | 1687: the Mughal emperor Aurangzeb besieges the fort, about 100 siege guns, about 100,000 men | "50,000 infantry, a likely equal number of cavalry, and around 100 siege guns"; 28 January to 22 September 1687 | good; the number of men is an estimate |
 | One night they climb the wall; a stray dog barks; the king rewards it | "a dog, which was wandering round the rampart ... began to bark"; it "received a collar of gold, a jewelled chain, and a coat of cloth-of-gold, and was kept always in the royal presence" | told by the chronicle |
 | They dig tunnels and fill them with gunpowder; the defenders steal powder and pour in water; it blows up the wrong way | "abstracted from one mine both match and powder, and damaged the charges of the other two mines with water"; the mine "exploded in the wrong direction, killing over a thousand of the imperial troops" | told by the chronicle |
@@ -89,16 +91,16 @@ About 195 words. Rests are in brackets, in seconds; they are the minimum, his ow
 
 ```
 A1  One clap at this gate, and a guard hears it on top of that hill. [.35] Almost a kilometre away. [.90]
-B1  This is Golconda, in India. [.45] The world's most famous diamonds came from its mines. [1.60: three stones roll away]
+B1  This is Golconda, in India. [.45] Some of the world's most famous diamonds came from its mines. [1.60: three stones roll away]
 C1  In sixteen eighty-seven, an emperor came to take it. [.45] A hundred guns. [.35] A hundred thousand men. [.95: the gun fires]
 D1  One night, they climbed the wall. [.60] One stray dog barked. [.75: torches light up round the fort] The king gave it a collar of gold. [.70]
 E1  They packed gunpowder under the wall. [.45] The defenders crept in, with water. [.60] It blew up the wrong way. [.90]
 F1  After eight months, the wall still stood. [.60] So the emperor stopped using iron. [.50] He used gold. [.80]
 G1  One officer opened one small door. [.60] And that night, nobody clapped. [1.60: complete silence]
-H1  Only one man woke up. [.60] No armour. [.40] A sword, a shield, a horse without a saddle. [.70]
+H1  One man woke up. [.60] No armour. [.40] A sword, a shield, a horse without a saddle. [.70]
 H2  Twelve men followed him. [.50] An army stood in front of him. [3.60: time stands still]
 I1  In the morning, they found him under a palm tree. [.55] Nearly seventy wounds. [.70] And he was alive. [.80]
-J1  The emperor sent him his own surgeons. [.50] He said, one more man like this, and Golconda would have been much harder to take. [.80]
+J1  The emperor sent him two surgeons. [.50] He said, one more man like this, and Golconda would have been much harder to take. [.80]
 K1  His name was Abdur Razzaq. [.70]
 K2  Please like, share, and subscribe. [.45] And if you ever stand at that gate...            (the film begins again: One clap at this gate ...)
 ```
@@ -118,7 +120,7 @@ Do not add a sentence, do not explain, do not read the titles aloud. If the voic
 
 - The *stage* is the clock on which you direct. It is the column "About" of the table below. Write it once into `STAGE` in `audio/score.py` and do not touch it again: `STAGE = dict(open=0, clap=.60, guard=3.21, jewel=6.2, camp=11.0, shot=15.5, night=18.0, tunnel=25.0, months=31.5, door=38.0, wake=43.5, ride=48.5, still=53.0, dawn=57.0, emperor=64.0, today=72.0, end=80.0)`. Every camera, light and effect in `lens/` uses it: `at("night")`, `t - at("night")`.
 - The *film* runs at the speed of the narrator. `score.py` finds the word each scene belongs to and puts the scene on the nearest half beat ("marks"). `lens/kit.h` and `audio/clock.py` lead from one clock to the other by themselves, without a jump in speed.
-- Rewrite the body of `main()` in `score.py` for the passages A to K. The words that call the scenes: `jewel` "This is", `camp` "In sixteen", `night` "One night", `tunnel` "They packed", `months` "After eight", `door` "One officer", `wake` "Only one", `ride` "Twelve", `still` 0.4 s after "front of him", `dawn` "In the morning", `emperor` "The emperor sent", `today` "His name". `shot` comes 0.35 s after "thousand men". Between `clap` and `guard` there must be exactly 2.61 seconds of film: the speed of sound cannot be hurried.
+- Rewrite the body of `main()` in `score.py` for the passages A to K. The words that call the scenes: `jewel` "This is", `camp` "In sixteen", `night` "One night", `tunnel` "They packed", `months` "After eight", `door` "One officer", `wake` "One man", `ride` "Twelve", `still` 0.4 s after "front of him", `dawn` "In the morning", `emperor` "The emperor sent", `today` "His name". `shot` comes 0.35 s after "thousand men". Between `clap` and `guard` there must be exactly 2.61 seconds of film: the speed of sound cannot be hurried.
 - `score.py` prints how much faster or slower the stage runs in each scene. Keep it between 0.8 and 1.25. If a scene is outside, change a rest in the voice or the time on the stage, not the speed of the voice.
 - Titles and captions belong to words (`score.said`), never to fixed seconds. The film is a whole number of beats long, and its end is its beginning.
 
@@ -252,7 +254,7 @@ Times are targets; the real ones come from the voice. Marks are the names in `sr
 
 ### S15 The emperor (64.00 to 72.00)
 
-- "The emperor sent him his own surgeons": a lamp is set down, two pairs of hands of two different skin colours unroll white linen.
+- "The emperor sent him two surgeons": a lamp is set down, two pairs of hands of two different skin colours unroll white linen.
 - Then the emperor from behind, a small man of 1.68 m in plain white, alone, 60 m before the gate he has won; behind him nobody dares to come near. The camera starts at his shoulder, 50 cm above the ground, and rises to 22 m. The fort lies in the morning sun, its gate open. He bows his head a little. He does not move otherwise.
 - Quiet. This is the respect of an enemy; it needs no title.
 
@@ -459,13 +461,14 @@ Others: `One Dog Saved This Fort. One Traitor Sold It. One Man Stayed.` · `70 W
 ```
 Clap your hands under the gate of this fort, and somebody on top of the hill, almost a kilometre away, can hear it.
 
-Golconda, India, 1687. The world's most famous diamonds came from this kingdom. An emperor comes to take it with a hundred guns and about a hundred thousand men. A stray dog barks and saves the fort. Gunpowder blows up the wrong way. After eight months one officer opens one small door at night. And one man, without armour, on a horse without a saddle, rides against an army.
+Golconda, India, 1687. Some of the world's most famous diamonds came from its mines. An emperor comes to take it with a hundred guns and about a hundred thousand men. A stray dog barks and saves the fort. Gunpowder blows up the wrong way. After eight months one officer opens one small door at night. And one man, without armour, on a horse without a saddle, rides against an army.
 
 His name was Abdur Razzaq Lari.
 
 What the sources say
 • The siege lasted from 28 January to 22 September 1687 (Siege of Golconda).
 • The dog, the flooded powder tunnels, the ride with "no more than twelve" men, the nearly seventy wounds, the two surgeons and the emperor's words are told by T. W. Haig, Historic Landmarks of the Deccan (1907), after the chronicler Khafi Khan.
+• S. Lane-Poole, Aurangzib (1893), chapter 11, also describes how money and promises won over the officer at the postern gate.
 • The accounts give different names for the officer who opened the door, so we name nobody.
 • The Hope and the Regent are Golconda diamonds; for the Koh-i-Noor it is the usual opinion, but not proven.
 • The clap: visitors try it every day. That it served as an alarm is tradition.

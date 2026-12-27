@@ -6,7 +6,7 @@ name: Cast the voice
 # Delete it when the voice is chosen:           bash FILM/scripts/clean_github.sh RUN
 on:
   push:
-    branches: [main]
+    branches: [main, one-clap]
     paths: [".github/voice.json"]
 
 permissions:
