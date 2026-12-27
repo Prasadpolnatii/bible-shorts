@@ -69,3 +69,40 @@ LENS_CACHE=$(mktemp -d cache/fort.XXXXXX) SET=fort LENS_SPP=8 build/lens still o
 LENS_CACHE=$(mktemp -d cache/jewel.XXXXXX) SET=jewel LENS_SPP=10 build/lens still out/review/jewel.jpg 432 768 0.1,1.3,3.0,5.0
 LENS_CACHE=$(mktemp -d cache/beasts.XXXXXX) SET=beasts LENS_SPP=8 build/lens still out/review/beasts.jpg 480 480 0.5,2.2,5.05,5.3,5.55,5.8
 ```
+
+## G1 revision · Golconda landscape
+
+The historical landscape test is available as `SET=fort-detail`. It uses the original `Fort::show` and `rideCam` with the same cast, sunlight direction and flight timing. `SET=fort` reproduces the chapter 18 baseline. The three supplied headers, the engine and the film plan are unchanged.
+
+The hill keeps its 118 m summit and two ring walls. A fixed displaced mesh, stacked granite, stone stairs, gatehouses, lime mouldings and patches of moss give the route landmarks. Broadleaf cutouts use the same mask for visibility and shadow rays. The set places 1,207 trees and 11,610 grass and flower clumps. Petals use the engine's subsurface scattering with a thin-petal backlight approximation. Shallow rainwater reflects the archway, with time-dependent ripples. The sun has a finite disc and the air carries slight daylight haze.
+
+The steps, gateways, 121 houses, pennants, plant locations and recent rain are artistic choices. Their placement is not an archaeological reconstruction of 1687. Snow, alpine trees, lake scenery, sunset fog and glowing windows were excluded to preserve the historical setting and the late-morning light.
+
+### Picture scores
+
+The six frames finished on 27 December 2026 at 17:17 IST. Scores are out of 20 under the same ten criteria as the first G1 pass. The original and revised scores refer to picture quality.
+
+| Seconds | Frame | Criteria 1–10 | Original | Revised | Weakest point |
+| ---: | --- | --- | ---: | ---: | --- |
+| 0.25 | Open hands | 2 2 2 2 2 2 1 2 1 2 | 18 | 18 | 7 · The arches have more depth. Their edges are still quite even. |
+| 0.60 | Clap | 2 2 2 0 2 2 1 1 2 1 | 14 | 15 | 4 · The camera focuses on the fort. Finger contact stays blurred. |
+| 0.83 | Leaving the gate | 2 2 2 1 2 1 1 2 0 1 | 10 | 14 | 9 · The trees streak past but do not yet react to the clap. |
+| 1.75 | Ring walls | 2 2 2 1 2 2 1 2 1 1 | 13 | 16 | 4 · The stairs connect the gates. The sky takes nearly half the frame. |
+| 2.55 | Summit | 2 2 2 1 1 1 1 2 1 1 | 11 | 14 | 4 · The flag marks the summit, but the pavilion still looks small. |
+| 3.80 | Guard | 2 1 2 1 2 2 1 1 0 1 | 13 | 13 | 9 · The pose stays static. The original test costume remains. |
+
+Two extra detail views use the inspection camera only. The wet threshold scores 14/20 (2 2 2 1 2 1 1 2 0 1). The reflections are faint. The verge scores 12/20 (2 2 2 1 1 1 1 1 0 1). The close view exposes stiff stems and grass blades.
+
+The camera centre travelled 896.315 m between 0.60 and 3.21 seconds, averaging 343.416 m/s. A segment test at 1,200 samples per second through the static scene at 1.75 seconds found zero crossings from 0.60 through 3.80 seconds. This checks the camera centre against the scenery. It does not test finger contact or motion continuity between rendered stills.
+
+### Reproduce the landscape test
+
+Use the G1 build commands above. The empty cache variable disables persistent meshes. The last two commands are optional material inspections.
+
+```sh
+mkdir -p out/realism
+export SET=fort-detail LENS_CACHE='' LENS_DETAIL=1 LENS_THREADS=2
+LENS_SPP=8 build/lens still out/realism/fort.jpg 432 768 0.25,0.60,0.83,1.75,2.55,3.8
+LENS_SPP=12 LENS_LOOK=0,.41,-10.7,0,.05,-14.1,28 build/lens still out/realism/water.jpg 640 360 .45
+LENS_SPP=12 LENS_LOOK=2.15,.52,-25.6,3.12,.32,-27.2,35 build/lens still out/realism/verge.jpg 640 360 .83
+```
