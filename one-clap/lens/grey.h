@@ -160,6 +160,7 @@ struct Grey : FortDetail {
   }
   #include "breach.h"
   #include "siege.h"
+  #include "defender.h"
   void show(float T,float,Shot& s) override {
     float t=film(T);clockTime=t;
     s.g.colour=0;s.g.shadows=s.g.lights={};s.g.grain=.005f;s.g.contrast=1.24f;s.g.flash=v3(1);
@@ -168,7 +169,10 @@ struct Grey : FortDetail {
     else if(T<at("camp"))jewels(s,t);
     else if(T>=at("today"))flight(s,t,true);
     else if(T<at("wake"))siege(s,t,T);
-    else die("unfinished shot");
+    else if(T<at("ride"))awake(s,t);
+    else if(T<at("dawn"))leap(s,t);
+    else if(T<at("emperor"))morning(s,t);
+    else honour(s,t);
     eye=s.cam.p;
   }
 };
