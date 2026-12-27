@@ -6,7 +6,10 @@
 #include "city.h"
 #include "dig.h"
 #include "river.h"
-#define SETS SET("street", Street) SET("atlas", Atlas) SET("hall", Hall) SET("portrait", Portrait) SET("tailor", Tailor) SET("city", City) SET("dig", Dig) SET("river", River) SET("ruin", Ruin)
+#include "fort.h"
+#include "jewel.h"
+#include "beasts.h"
+#define SETS SET("street", Street) SET("atlas", Atlas) SET("hall", Hall) SET("portrait", Portrait) SET("tailor", Tailor) SET("city", City) SET("dig", Dig) SET("river", River) SET("ruin", Ruin) SET("fort", Fort) SET("jewel", Jewel) SET("beasts", Beasts)
 
 /** Close to the wet paint, back until the whole sentence is there; then the wall comes alive, and we walk beside the lion and up the wall. */
 inline Cam streetCam(float t) { const float T = at("turn"), C = at("city"), L = at("like"), E = at("end"); const V3 p0{-.52f, 1.12f, 4.25f}, q0{.04f, 2.34f, 0}; static const Track from{{{0, p0}, {1.7f, {-.26f, 1.40f, 5.9f}}, {T - .5f, {.15f, 1.75f, 6.1f}}, {T + .7f, {.20f, 2.10f, 5.2f}}, {T + 1.9f, {.85f, 1.95f, 4.2f}}, {C - .6f, {1.85f, 2.85f, 2.5f}}, {C + .2f, {1.7f, 7.4f, 1.9f}}, {L - 1.f, {1.05f, 2.35f, 6.6f}}, {L + 2.2f, {.48f, 1.85f, 5.9f}}, {E, p0}}}, to{{{0, q0}, {1.7f, {.0f, 2.42f, 0}}, {T - .5f, {.05f, 2.42f, 0}}, {T + .7f, {.20f, 2.32f, 0}}, {T + 1.9f, {.72f, 2.22f, 0}}, {C - .6f, {1.80f, 3.15f, 0}}, {C + .2f, {1.65f, 10.2f, 0}}, {L - 1.f, {.05f, 3.05f, 0}}, {L + 2.2f, {.0f, 3.0f, 0}}, {E, q0}}}; const V3 a = from(t), b = to(t); const float end = go(t, E - 1.9f, E), start = 1 - go(t, 0, 2.0f); Cam c; c.look(a, b, mix(50, 62, max(end, start)), -9 * max(end, start)); c.focus = len(b - a); c.lens = .012f; return c; }

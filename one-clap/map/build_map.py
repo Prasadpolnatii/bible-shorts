@@ -15,7 +15,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 
 CACHE, OUT = sys.argv[1], sys.argv[2]
 DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"; NE = "https://naturalearth.s3.amazonaws.com/10m_physical/{}.zip"
-LON0, LAT0, KM = 43.5, 30.0, 150.0                # the middle of the map; one metre on the wall is 150 km
+LON0, LAT0, KM = 79.0, 16.0, 75.0                # the middle of the map; one metre on the jewel is 75 km
 KX, KY = 111.32 * math.cos(math.radians(LAT0)) / KM, 110.9 / KM
 mx = lambda lon: (np.asarray(lon, float) + 180) / 360
 def my(lat):
@@ -51,14 +51,14 @@ def shapes(name):
 def wall():
     X0, X1, Y0, Y1, STEP = -9.4, 9.4, -6.4, 6.4, 0.01
     w, h = round((X1 - X0) / STEP) + 1, round((Y1 - Y0) / STEP) + 1; X, Y = np.meshgrid(X0 + np.arange(w) * STEP, Y0 + np.arange(h) * STEP); lon, lat = LON0 + X / KX, LAT0 + Y / KY
-    raw = heights(7, lon, lat); px = lambda p: np.stack([((p[:, 0] - LON0) * KX - X0) / STEP, ((p[:, 1] - LAT0) * KY - Y0) / STEP], 1); near = lambda q: q[:, 0].max() > -50 and q[:, 0].min() < w + 50 and q[:, 1].max() > -50 and q[:, 1].min() < h + 50
+    raw = heights(8, lon, lat); px = lambda p: np.stack([((p[:, 0] - LON0) * KX - X0) / STEP, ((p[:, 1] - LAT0) * KY - Y0) / STEP], 1); near = lambda q: q[:, 0].max() > -50 and q[:, 0].min() < w + 50 and q[:, 1].max() > -50 and q[:, 1].min() < h + 50
     F = 2; land = np.zeros((h * F, w * F), np.uint8); lakes = np.zeros_like(land); fix = lambda q: np.round((q * F + (F - 1) / 2) * 16).astype(np.int32)
     cv2.fillPoly(land, [fix(q) for q in (px(p) for p, _ in shapes("ne_10m_land")) if near(q)], 1, shift=4)
     for p, a in shapes("ne_10m_lakes"):
         q = px(p)
         if near(q) and a.get("scalerank", 9) <= 6: cv2.fillPoly(lakes, [fix(q)], 1, shift=4)
     dry = (land > 0) & (lakes == 0); d = (distance_transform_edt(dry) - distance_transform_edt(~dry)) * STEP / F; d = cv2.resize(gaussian_filter(d.astype("f"), 1.6), (w, h), interpolation=cv2.INTER_AREA)
-    line = np.ones((h * F, w * F), np.uint8); names = {"Nile", "Tigris", "Euphrates", "Jordan", "Shatt al Arab", "Karun", "Khabur", "Al Khabur", "Firat", "Dicle", "Furat", "Damietta Branch", "Rosetta Branch", "Damietta", "Rosetta", "Karkheh", "Diyala", "Great Zab", "Dez"}; n = 0
+    line = np.ones((h * F, w * F), np.uint8); names = {"Krishna", "Godavari", "Tungabhadra", "Bhima", "Penner", "Cauvery", "Kaveri", "Manjira", "Musi", "Wainganga", "Wardha", "Indravati", "Mahanadi"}; n = 0
     for p, a in shapes("ne_10m_rivers_lake_centerlines"):
         q = px(p)
         if near(q) and any(k in names for k in (a.get("name"), a.get("name_en"), a.get("name_alt"))): cv2.polylines(line, [fix(q)], False, 0, 1, cv2.LINE_8, shift=4); n += 1
