@@ -2,7 +2,19 @@
 
 Golconda Fort, India, 1687. A historical short in progress for @CalledtoServe.
 
-The [film order](../ONE-CLAP-prompt-for-Codex.md) governs this build. Only the individual test sets are ready for review. The inherited timeline, titles, audio scripts and publishing text still belong to the previous production. Keep them out of previews. The copied takes, captions and mixed audio have been cleared.
+The [film order](../ONE-CLAP-prompt-for-Codex.md) governs this build. The [G1 pictures](review/G1) include the [approved landscape study](review/G1/revised). The audio is a G2 review. The inherited movie director and title components await G3 approval to begin picture work.
+
+## What is true, and what is our picture
+
+The producer confirmed on 27 December 2026 that the quotations in chapter 3 had been checked against the source pages. This production uses those excerpts. The cloud network denied direct access to the four pages during casting.
+
+* [T. W. Haig, *Historic Landmarks of the Deccan* (1907), chapter 11](https://en.wikisource.org/wiki/Historic_Landmarks_of_the_Deccan/Chapter_11) follows Khafi Khan. The barking dog and gold collar, flooded mines, bareback ride with at most twelve followers, palm, nearly seventy wounds, two surgeons and the emperor’s praise come from this account. The narration paraphrases the praise.
+* S. Lane-Poole, *Aurangzib* (1893), chapter 11, also describes a bribe. He writes that “money and promises at last won the day” and that the officer “had charge of a postern gate, and admitted the enemy”. The accounts disagree about his identity, so the officer remains unnamed.
+* [Siege of Golconda](https://en.wikipedia.org/wiki/Siege_of_Golconda) gives 28 January to 22 September 1687. The army and gun totals are estimates.
+* [Golconda](https://en.wikipedia.org/wiki/Golconda) describes the clap. Its use as a warning is traditional. The 896 m camera path illustrates the effect without claiming a measured acoustic survey.
+* [Golconda diamonds](https://en.wikipedia.org/wiki/Golconda_diamonds) gives the background to the Hope and Regent. The Koh-i-Noor’s origin remains uncertain.
+
+The missing clap, scales, diamond ring, staging of the horse and fight under the dome, architecture in 1687, faces and clothes are artistic reconstructions. The [publishing draft](texts/post.md) repeats the historical qualifications.
 
 ## G0 · Passed on 27 December 2026 at 16:21 IST
 
@@ -106,3 +118,41 @@ LENS_SPP=8 build/lens still out/realism/fort.jpg 432 768 0.25,0.60,0.83,1.75,2.5
 LENS_SPP=12 LENS_LOOK=0,.41,-10.7,0,.05,-14.1,28 build/lens still out/realism/water.jpg 640 360 .45
 LENS_SPP=12 LENS_LOOK=2.15,.52,-25.6,3.12,.32,-27.2,35 build/lens still out/realism/verge.jpg 640 360 .83
 ```
+
+## G2 · Voice and music review
+
+[Voice with music](review/G2/ONE-CLAP-G2.mp3) · [Approved script changes in chapter 4](../ONE-CLAP-prompt-for-Codex.md#4-the-narration-these-words-exactly) · [Casting run](https://github.com/Prasadpolnatii/bible-shorts/actions/runs/52105385946)
+
+The branch workflow recorded 30 complete takes for each of the 13 updated passages, using Chatterbox 0.1.7, built-in voice, exaggeration 0.55 and CFG 0.35. The script says “Some of the world’s most famous diamonds”, “One man woke up” and “two surgeons”. Alternate transcriptions of Razzaq are preserved in the take metadata. The caption uses Abdur Razzaq.
+
+Twelve passages use one complete take each. E1 combines the first two sentences of E1-91 and the last sentence of E1-90. Both were recorded as complete passages. The slowest complete E1 measured 16.508 letters/s. The join is in the existing pause after “water”, at mel columns 200 and 178 respectively, producing 16.216 letters/s. The system adds quiet columns between sentences, leaves every spoken column intact and synthesizes the passage in one piece. The selected spectrograms are in `audio/takes/parts`. To reproduce the selection from the original release, extract the takes into a separate directory, run `checks/natural.py --cast DIR` in the voice environment, then `audio/comp.py DIR COMBINED`, `checks/natural.py --cast COMBINED` and `audio/choose.py DIR COMBINED`.
+
+The score uses the two supplied themes in D Keeravani and the hand rhythm at 96 bpm. The dry three-burst clap has six darkening echoes under the dome. The musical bed drops away on “nobody”. A single drop follows “clapped”. The reading lasts 128 beats, exactly 80 seconds. No G3 frames have been drawn.
+
+### Rebuild the sound
+
+Use the environment from G0, with Chatterbox, faster-whisper, SpeechMOS v1.2.0 and the official UTMOS checkpoint available to the voice Python. `SPEECHMOS` can point to the local SpeechMOS checkout with `utmos22.pt` at its root. The audio scripts use the same FluidSynth orchestra as the source engine.
+
+```sh
+python checks/order.py
+"$VOICE" audio/narrate.py
+python audio/score.py --music-only
+python audio/voice.py
+"$VOICE" checks/natural.py
+python audio/soundtrack.py --parts
+python checks/flow.py
+bash scripts/listen.sh
+"$VOICE" checks/hear_mix.py out/ONE-CLAP-G2.wav
+```
+
+### Timing decision before G3
+
+The revision to B1 adds six letters. At 16.5 letters/s its 71 letters plus the required 0.45 s and 1.60 s pauses take at least 6.353 s. With the original stage span of 4.8 s, a minimum stage speed of 0.8× and cues on half beats, the largest usable span is 5.9375 s, plus at most 0.3125 s of combined word offsets. All three constraints cannot hold together.
+
+The music review preserves the original stage and uses the actual reading. The jewel and camp marks are 5.9375 and 12.5 s, giving a 0.731× ratio. The strict schedule rejects this combination. The audio-only mode allows this one exception. A proposed 0.45 s hold on the empty settings would provide a 5.25 s stage span for a 0.8× ratio. No camera or stage constant has been changed.
+
+### Measured results
+
+All [13 final readings](review/G2/natural.txt) passed the joined voice check, with 14.21–16.23 letters/s and UTMOS 4.412–4.512. The smallest measured drop between sentences was 32.1 dB. The processed voice varied by 1.115 dB across the 31 sentences. The median voice margin was 11.44 dB. The first ten seconds’ strongest effect was the clap.
+
+The 48 kHz WAV master measured −15.00 LUFS integrated and −2.30 dBTP. The 1.60 s pause contains one drop. The two boundary samples match. Run `python checks/sound.py` after mastering for the word cues, final levels and silence checks. These are measurements. The listener judges the voice, music and name pronunciation.

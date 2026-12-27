@@ -1,61 +1,56 @@
-# The Writing on the Wall
+# ONE CLAP
 
-## YouTube
+**YouTube title** (under 100 characters): `Clap Here and a Guard Hears It 1 km Away: The Fort No Army Could Break`
 
-**Title**
-
-Everyone Says "The Writing Is on the Wall". But What Did It Say? | Daniel 5
+Others: `One Dog Saved This Fort. One Traitor Sold It. One Man Stayed.` · `70 Wounds, No Armour, No Saddle: The Last Night of Golconda (1687)` · `The Fort That Hears You #shorts`
 
 **Description**
 
-You have said it a hundred times: "The writing is on the wall." But what did it actually say, and who wrote it?
+```
+Clap your hands under the gate of this fort, and somebody on top of the hill, almost a kilometre away, can hear it.
 
-The last night of Babylon, 539 BC. A thousand guests drink from golden cups stolen from God's temple. Then a hand appears and writes four words on the wall. Nobody can read them. The king is shaking. He offers the third place in his kingdom. Why the third? Why not the second?
+Golconda, India, 1687. Some of the world's most famous diamonds came from its mines. An emperor comes to take it with a hundred guns and about a hundred thousand men. A stray dog barks and saves the fort. Gunpowder blows up the wrong way. After eight months one officer opens one small door at night. And one man, without armour, on a horse without a saddle, rides against an army.
 
-For about two thousand years, nobody found this king outside the Bible. Then his name came out of the ground, written in clay.
+His name was Abdur Razzaq Lari.
 
-📖 Read it yourself: Daniel 5
-• 5:1 a thousand lords • 5:3 the cups from the temple • 5:5 the hand and the plaster • 5:16 "third" • 5:25-28 the four words • 5:30 that same night
+What the sources say
+• The siege lasted from 28 January to 22 September 1687 (Siege of Golconda).
+• The dog, the flooded powder tunnels, the ride with "no more than twelve" men, the nearly seventy wounds, the two surgeons and the emperor's words are told by T. W. Haig, Historic Landmarks of the Deccan (1907), after the chronicler Khafi Khan.
+• S. Lane-Poole, Aurangzib (1893), chapter 11, also describes how money and promises won over the officer at the postern gate.
+• The accounts give different names for the officer who opened the door, so we name nobody.
+• The Hope and the Regent are Golconda diamonds; for the Koh-i-Noor it is the usual opinion, but not proven.
+• The clap: visitors try it every day. That it served as an alarm is tradition.
 
-🔎 What is known
-• In 1854 J. G. Taylor found clay cylinders of King Nabonidus at Ur. The king prays for "Belshazzar", his first-born son.
-• Nabonidus spent about ten years in Tayma, in Arabia, and left the government to his son. When Babylon fell he was back, and still the king. That is why many think the son could offer only the third place. The Bible does not explain it, and the inscriptions never call the son "king".
-• Robert Koldewey dug out the throne room: 17 × 52 metres, walls covered with white gypsum plaster.
-• The four words are also names of weights: a mina, a mina, a shekel, and halves.
-• The army in the river is told by Herodotus. The Babylonian chronicle says only that the army entered without a battle, on 12 October 539 BC.
+What is our picture
+Faces, clothes, the fight, the ring, the scales, the silent night under the dome. Nobody shown is a real person. The camera ride in the beginning flies at the speed of sound: 2.6 seconds up the hill.
 
-🎬 What is our picture
-Nobody ever found writing on that wall. The faces, the robes, the size of the hand and the way the words are arranged are imagined. Many scholars think Daniel 5 was written down much later; others see it as an account of its time.
+Everything is made with our own computer programs. No stock video, no AI pictures.
+Heights: Terrain Tiles (SRTM, ETOPO1). Coasts and rivers: Natural Earth. Hands and heads: MakeHuman (CC0).
 
-The four words are written in Imperial Aramaic, the script of that empire. The map uses real heights, coasts and rivers.
+Please like, share, and subscribe to @CalledtoServe
 
-👍 Please like, share, and subscribe to @CalledtoServe
+#Golconda #History #Shorts
+```
 
-Sources: Daniel 5 · Koldewey, The Excavations at Babylon (gutenberg.org/ebooks/71398) · The cylinders of Nabonidus (oracc.museum.upenn.edu/ribo/babylon7/Q005430) · Herodotus 1.191 (livius.org)
-Heights: Terrain Tiles (SRTM, ETOPO1) · Coasts and rivers: Natural Earth · Faces: MakeHuman (CC0). Nobody shown is a real person. Voice and pictures are made with a computer.
+**Tags** (under 500 characters): golconda fort, golconda, hyderabad, golconda fort clap, abdur razzaq lari, siege of golconda, 1687, aurangzeb, qutb shahi, tana shah, mughal empire, deccan, indian history, history of india, koh i noor, hope diamond, golconda diamonds, fort of india, untold history, true story, historical animation, 3d animation, history shorts, telangana, bravery
 
-#Bible #Daniel5 #Shorts
+**Pinned comment:** One clap, one dog, one traitor, one man. Which ONE decided this story? 👇
 
-**Tags**
+**Instagram**
 
-writing on the wall,the writing is on the wall,mene mene tekel upharsin,belshazzar,belshazzars feast,daniel 5,book of daniel,babylon,fall of babylon,nabonidus,nabonidus cylinder,ur cylinder,bible story,bible history,bible archaeology,ishtar gate,king of babylon,bible animation,3d bible animation,bible shorts,christian shorts,bible facts,ancient babylon,old testament,cyrus the great,calledtoserve
+```
+Clap here, and a guard hears it almost 1 km away. 👏
 
-## Instagram
+1687. A hundred guns. About a hundred thousand men. Eight months. This fort did not fall to any of them.
 
-**Caption**
+One stray dog saved it. One officer sold it. One man rode out against an army, without armour, on a horse without a saddle.
 
-Everybody says it: "The writing is on the wall." But what did it say? 👇
+They counted nearly 70 wounds. And he was alive.
 
-The last night of Babylon. A thousand guests, golden cups stolen from God's temple, and a hand that writes four words. Nobody can read them.
-
-The king offers the THIRD place in his kingdom. Why not the second? The answer came out of the ground, written in clay. 🏺
-
-Counted. Counted. Weighed. Divided.
-
-📖 Daniel 5
-💬 Which of the four words stays with you?
+💬 Would you have turned around?
 ❤️ Please like, share, and follow @CalledtoServe
 
-(No writing was ever found on that wall: the hand, the faces and the falling wall are our picture. The clay cylinder with the king's name, the throne room and the date are real.)
+#Golconda #Hyderabad #IndianHistory #TrueStory #Animation
+```
 
-#Bible #Daniel #Babylon #BibleHistory #Faith
+**Cover picture:** the frozen moment of S13 (him in white, sparks in the air), title ONE MAN; or the two hands under the arches, title ONE CLAP.

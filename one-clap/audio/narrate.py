@@ -27,6 +27,15 @@ def voice():
     return ChatterboxTTS.from_pretrained(device="cpu")
 
 
+def vocoder():
+    """Same Chatterbox checkpoint and watermark. Joining needs no text model."""
+    from chatterbox.tts import S3Gen, REPO_ID, ChatterboxTTS, load_file, hf_hub_download
+    s3gen = S3Gen()
+    weights = hf_hub_download(repo_id=REPO_ID, filename="s3gen.safetensors")
+    s3gen.load_state_dict(load_file(weights), strict=False)
+    return ChatterboxTTS(None, s3gen.to("cpu").eval(), None, None, "cpu")
+
+
 def sound(model, mel):
     """The vocoder: from the picture of the speech to the speech."""
     import torch
@@ -89,7 +98,8 @@ def heard(path):
 # Numerals and alternate spellings returned by Whisper. Never change the printed script.
 SAME = {"1687": "sixteen eighty-seven", "eightyseven": "eighty-seven", "100": "a hundred",
         "100,000": "a hundred thousand", "12": "twelve", "8": "eight", "70": "seventy",
-        "armor": "armour", "kilometer": "kilometre", "gol-konda": "Golconda"}
+        "armor": "armour", "kilometer": "kilometre", "gol-konda": "Golconda",
+        "razaq": "Razzaq", "razak": "Razzaq", "-razak": "Razzaq"}
 
 
 def words_of(line, found):
@@ -166,7 +176,7 @@ def main():
     import soundfile as sf
     from cast import ORDER
     chosen = json.loads((TAKES/"selected.json").read_text())
-    model = voice()
+    model = vocoder()
     for key in sys.argv[1:] or ORDER["passages"]:
         name = chosen[key]
         data = json.loads((TAKES/"parts"/f"{name}.json").read_text())

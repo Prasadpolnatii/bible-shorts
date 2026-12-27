@@ -1,0 +1,14 @@
+A1 A1-111   14.95 letters/s   141.2 Hz   UTMOS 4.495   pauses [0.355] s   drops [41.5] dB   ok
+B1 B1-91   16.05 letters/s   145.5 Hz   UTMOS 4.469   pauses [0.45] s   drops [45.9] dB   ok
+C1 C1-106   16.23 letters/s   151.9 Hz   UTMOS 4.473   pauses [0.45, 0.365] s   drops [42.5, 48.8] dB   ok
+D1 D1-105   14.95 letters/s   147.2 Hz   UTMOS 4.512   pauses [0.605, 0.75] s   drops [43.1, 46.8] dB   ok
+E1 E1-91+90   16.22 letters/s   140.4 Hz   UTMOS 4.412   pauses [0.46, 0.615] s   drops [44.5, 37.2] dB   ok
+F1 F1-111   15.20 letters/s   141.6 Hz   UTMOS 4.480   pauses [0.615, 0.51] s   drops [63.2, 35.6] dB   ok
+G1 G1-87   15.12 letters/s   137.3 Hz   UTMOS 4.499   pauses [0.615] s   drops [42.3] dB   ok
+H1 H1-107   14.21 letters/s   146.3 Hz   UTMOS 4.497   pauses [0.61, 0.415] s   drops [44.2, 41.3] dB   ok
+H2 H2-97   15.96 letters/s   156.9 Hz   UTMOS 4.456   pauses [0.505] s   drops [47.6] dB   ok
+I1 I1-98   14.43 letters/s   147.2 Hz   UTMOS 4.506   pauses [0.565, 0.71] s   drops [41.4, 48.9] dB   ok
+J1 J1-86   16.15 letters/s   152.9 Hz   UTMOS 4.467   pauses [0.51] s   drops [42.5] dB   ok
+K1 K1-91   15.11 letters/s   141.6 Hz   UTMOS 4.431   pauses [] s   drops [] dB   ok
+K2 K2-97   14.44 letters/s   122.4 Hz   UTMOS 4.483   pauses [0.45] s   drops [32.1] dB   ok
+Sentence level range 0.000 dB
