@@ -1,6 +1,10 @@
 // Which set is on when, and how one scene hands over to the next.
 #pragma once
+#ifdef G3
+#include "grey.h"
+#else
 #include "shots.h"
+#endif
 
 struct Movie {
   string cache; float detail; int bounces; std::unordered_map<string, std::unique_ptr<Set>> sets; std::unordered_map<string, int> used; std::unordered_map<string, std::unique_ptr<Film>> films; int turn = 0;
@@ -14,7 +18,7 @@ struct Movie {
   /** One scene at one moment, not yet turned into a finished picture. */
   Film& take(const string& n, float t, float shutter, int W, int H, int spp, uint32_t frame, Grade& g) {
     Set& S = set(n); auto& f = films[n]; if (!f || f->W != W || f->H != H) f = std::make_unique<Film>(S.w, W, H); Film& F = *f; Shot q; q.cam.aspect = q.was.aspect = (float)W / H; S.clear(); S.show(t, shutter, q); q.cam.aspect = q.was.aspect = (float)W / H; if (q.jump) q.was = q.cam; if (const char* e = getenv("LENS_LOOK")) { float v[7] = {0, 1, 5, 0, 1, 0, 45}; sscanf(e, "%f,%f,%f,%f,%f,%f,%f", v, v + 1, v + 2, v + 3, v + 4, v + 5, v + 6); q.cam.look({v[0], v[1], v[2]}, {v[3], v[4], v[5]}, v[6]); q.cam.lens = 0; q.was = q.cam; }       // a free camera, to look round in a set
-    S.w.commit(); F.haze = q.haze; F.bounces = bounces + q.bounces; F.spp = max(1, (int)lroundf(spp * q.more)); F.trace(q.was, q.cam, frame); F.air(q.cam, frame); F.denoise(); F.steady(Cam::between(q.was, q.cam, .5f), frame); if (q.after) q.after(F, q.cam); F.sparks(q.cam, q.was, q.sparks); g = q.g; return F; }
+    S.w.commit(); F.haze = q.haze; F.bounces = bounces + q.bounces; F.spp = max(1, (int)lroundf(spp * q.more)); F.trace(q.was, q.cam, frame); F.air(q.cam, frame); if (F.bounces) F.denoise(); F.steady(Cam::between(q.was, q.cam, .5f), frame); if (q.after) q.after(F, q.cam); F.sparks(q.cam, q.was, q.sparks); g = q.g; return F; }
   static Grade blend(const Grade& a, const Grade& b, float k) { Grade g = a; g.contrast = mix(a.contrast, b.contrast, k); g.colour = mix(a.colour, b.colour, k); g.vignette = mix(a.vignette, b.vignette, k); g.bloom = mix(a.bloom, b.bloom, k); return g; }
   /** The picture at second `seen` of the film. */
   void draw(float seen, int W, int H, int spp, uint32_t frame, vector<uint8_t>& rgb) {
