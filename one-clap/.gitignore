@@ -17,3 +17,6 @@ public/pictures.mp4
 public/audio/voice.wav
 audio/heard.json
 audio/music/fitted.wav
+
+# Local inputs from the existing voice session, kept out of public checkpoints
+audio/continuity/
