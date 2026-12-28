@@ -34,6 +34,12 @@ void horse(Xf x,float gait){
 void awake(Shot& s,float t){
   float a=t-cue("wake"),b=t-at("sword"),c=t-at("shield");
   light({.58f,.29f,.77f},.49f,.043f,.013f);
+  if(colour&&a>=1.34f){
+    floor(0,M_DARKSTONE);
+    cube(Tr(0,1,-1.94f),{5,3,.3f},M_STONE);
+    if(c>=.48f)cube(Tr(-2,1,0),{.22f,3,4},M_STONE);
+    w.lamps.push_back({{-.35f,1.85f,-.4f},v3(.36f),.29f});
+  }
   if(a<1.34f){
     float open=go(a,.18f,.61f);
     oval(Tr(0,0,-.037f),{.13f,.14f,.045f},M_SKIN);
@@ -70,7 +76,9 @@ void awake(Shot& s,float t){
     shield(Tr(0,1.33f,.36f*go(c,-.21f,.46f))*Ry(c+.15f));
     look(s,{-.13f,1.38f,1.41f},{0,1.33f,0},55);
   }else{
-    horse({},.26f);hand(Tr(.11f,1.69f,.3f)*Ry(-.37f),1);
+    horse({},.26f);
+    if(colour)hand(Tr(.245f,1.49f+.065f*go(c,.48f,1.1f),.3f)*Ry(-1.16f)*Rx(-.55f),1);
+    else hand(Tr(.11f,1.69f,.3f)*Ry(-.37f),1);
     look(s,{1.72f,1.56f,.45f},{0,1.55f,.42f},55);
     sword(Tr(-.77f+1.54f*go(t,cue("ride")-.37f,cue("ride")),1.25f,.36f)*Ry(1.5f));
   }
@@ -205,10 +213,20 @@ void honour(Shot& s,float t){
     light({.4f,.6f,-.8f},.31f,.105f,.15f);floor(0,M_WOOD);
     float roll=go(a,.26f,1.8f);
     cube(Tr(0,.012f,0),{.05f+.21f*roll,.012f,.12f},M_LINEN);
+    if(colour){
+      oval(Tr(.006f,.025f,-.06f)*Rx(-PI/2),{.025f,.025f,.0022f},M_VELVET);
+      for(int j=0;j<10;j++)oval(Tr(.006f,.0276f,-.06f)*Ry(j*TAU/10)*Tr(.014f,0,0),
+        {.006f,.0005f,.002f},M_GOLD);
+    }
     for(int i:{-1,1}){
       float x=i*(.05f+.21f*roll);
       rod({x,.04f,-.12f},{x,.04f,.12f},.04f,M_CLOTH);
-      for(int j:{-1,1}) hand(Tr(x+i*.13f,.084f,.087f*j)*Ry(-i*PI/2)*Sc(1,1,i),0);
+      if(colour){
+        hand(Tr(x+i*.083f,.078f,.041f)*Ry(-i*PI/2),1);
+        for(int j:{-1,1})oval(Tr(x,.04f,j*.12f),{.032f,.031f,.009f},M_GOLD);
+        cube(Tr(0,.0244f,i*.105f),{fabsf(x)*.91f,.0004f,.0017f},M_BRONZE);
+      }
+      else for(int j:{-1,1}) hand(Tr(x+i*.13f,.084f,.087f*j)*Ry(-i*PI/2)*Sc(1,1,i),0);
     }
     oval(Tr(0,.06f,-.21f),{.094f,.061f,.094f},M_GOLD);
     oval(Tr(0,.152f,-.21f),{.024f,.063f,.024f},M_FLAME);

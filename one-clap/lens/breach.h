@@ -55,6 +55,13 @@ void mine(Shot& s,float t){
 }
 // Normalised hand pointing in +Z. Use the project's skinned arm and finger bones.
 void hand(Xf x,int grip=0){
+  if(colour){
+    // Continue the wrist beyond the edge of the shot with a turned sleeve.
+    put(model("indigo-sleeve",[]{return turned({{.040f,0,1},{.055f,.014f,1},
+      {.053f,.07f,0},{.069f,.18f,0},{.063f,.22f,0},{.094f,.42f,0},
+      {.108f,.89f,1}},28,M_CLOTH);}),x*Tr(0,0,-.11f)*Rx(-PI/2));
+    for(int i=0;i<2;i++)oval(x*Tr(0,0,-.136f-.017f*i),{.055f,.055f,.004f},M_GOLD);
+  }
   put(model("palm"+std::to_string(grip),[=]{
     Pose p;p.rh={};p.re={0,0,-.29f};p.rs={0,.08f,-.54f};
     return handOf(p,false,grip,5,2);

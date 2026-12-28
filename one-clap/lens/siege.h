@@ -65,6 +65,20 @@ void dog(float bark,Xf x,bool collar){
   int k=lroundf(8*bark);
   put(model("hound"+std::to_string(k),[=]{float b=k/8.f;return shape([=](V3 p){return dogAt(p,0,b,b*.65f);},
      {{-.2f,-.02f,-.5f},{.2f,.9f,.6f}},.009f,[=](V3 p){uint8_t mat;dogAt(p,0,b,b*.65f,&mat);return mat;});}),x);
+  if(colour){
+    // Match eye and ear positions to the bark phase of the underlying head.
+    float lift=k/8.f*.65f;
+    Xf head=x*Tr(0,.60f+.05f*lift,.285f-.02f*lift);
+    for(int i:{-1,1}){
+      oval(head*Tr(i*.033f,.012f,.045f),{.008f,.007f,.009f},M_BLACK);
+      oval(head*Tr(i*.036f,.014f,.052f),v3(.0018f),M_SNOW);
+      oval(head*Tr(i*.04f,.065f,-.01f)*Rz(-.3f*i),{.008f,.028f,.006f},M_WOOD);
+      if(collar)for(int j=0;j<5;j++){
+        float a=.32f*j*i;
+        oval(x*Tr(0,.51f,.218f)*Rx(.63f)*Ry(a)*Tr(0,0,.073f),{.006f,.007f,.005f},M_GLASS);
+      }
+    }
+  }
   if(collar){
     oval(x*Tr(0,.51f,.218f)*Rx(.63f),{.079f,.03f,.074f},M_GOLD);
     oval(x*Tr(0,.462f,.292f),{.035f,.04f,.012f},M_SNOW);
@@ -98,6 +112,14 @@ void alarm(Shot& s,float t){
     float bark=award?.72f*bump(u,.55f,.9f,1.2f,1.59f):b<0?0:powf(max(0.f,sinf(b*PI/.38f)),2);
     if(award){light({.7f,.54f,.44f},.9f,.25f,.72f);oval(Tr(0,.03f,0),{.56f,.085f,.51f},M_VELVET);}
     dog(bark,Tr(0,award?.108f:0,0)*Ry(.58f+.13f*sinf(3*u)),award);
+    if(colour){
+      w.lamps.push_back({{-.47f,.89f,.93f},v3(award?.28f:.128f),.26f});
+      if(award)for(int i:{-1,1})for(int j:{-1,1}){
+        float x=i*.050f,z=j>0?.158f:-.197f;
+        oval(Tr(0,.11f,0)*Ry(.58f+.13f*sinf(3*u))*Tr(x,.001f,z),
+            {.027f,.006f,.041f},M_DARKSTONE);
+      }
+    }
     if(!award)w.lamps.push_back({{.7f,1,.6f},v3(.54f),.3f});
     look(s,{- .28f+u*.16f,.61f,award?1.64f:1.13f},{.06f,.53f,.2f},46);
   }else{
