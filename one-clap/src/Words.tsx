@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, useVideoConfig } from "remotion";
 import g3 from "./g3.json";
 import { inter, montserrat, oswald } from "./fonts";
 
@@ -15,6 +15,11 @@ const SHADOW = "0 4px 20px rgba(0,0,0,.85), 0 2px 5px rgba(0,0,0,.75), 0 0 54px 
 type Row = { text: string; gold?: boolean; size?: number; at?: number };
 type HookSpec = { from: number; to: number; top: number; rows: Row[]; sub: string; subAt?: number };
 export const HOOKS: HookSpec[] = g3.titles;
+const colourTitles: HookSpec[] = [
+  ...HOOKS.filter((h) => !["LIKE", "SHARE", "SUBSCRIBE"].includes(h.rows[0].text)),
+  { from: 75.36, to: 77.77, top: 810, sub: "", rows: [{ text: "SUBSCRIBE", gold: true, size: 153 }] },
+];
+const useTitles = () => useVideoConfig().id === "ColourWords" ? colourTitles : HOOKS;
 const wide = (c: string) => ((widths as Record<string, number>)[c] ?? 0.7) - 0.012;
 const widthOf = (r: Row) => { const sum = [...r.text].reduce((a, c) => a + wide(c), 0), size = Math.min(r.size ?? 170, 838 / sum); return { size, width: sum * size }; };
 
@@ -40,11 +45,11 @@ const Stroke: React.FC<{ width: number; drawn: number; gone: number }> = ({ widt
 );
 
 const Hook: React.FC = () => {
-  const t = useTime(), h = HOOKS.find((x) => t >= x.from && t < x.to);
+  const t = useTime(), h = useTitles().find((x) => t >= x.from && t < x.to);
   if (!h) return null;
   const sub = h.subAt ?? h.from + .035, last = h.rows[h.rows.length - 1], at = last.at ?? h.from;
   return (
-    <div style={{ position: "absolute", top: h.top, left: 0, right: 70, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+    <div style={{ position: "absolute", top: h.top, left: 0, right: h.top === 810 ? 0 : 70, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
       {h.rows.map((r) => <Line key={r.text} row={r} t={t} hook={h} />)}
       <Stroke width={widthOf(last).width * 0.97} drawn={easeOut(t, at + 0.1, at + 0.6, 1.6)} gone={ramp(t, h.to - 0.18, h.to - 0.01)} />
       {h.sub ? <div style={{ fontFamily: inter, fontWeight: 750, fontSize: 49, marginTop: 2, color: IVORY, textShadow: SHADOW, whiteSpace: "nowrap", opacity: ramp(t, sub, sub + 0.085) * (1 - ramp(t, h.to - 0.16, h.to - 0.02)) }}>{h.sub}</div> : null}
@@ -80,7 +85,7 @@ const Captions: React.FC = () => {
 const BRIGHT = [[M.jewel,M.shot],[M.dawn,M.end]];
 /** Darkens the picture just enough behind the words. */
 const Veil: React.FC = () => {
-  const t = useTime(), bright = Math.max(...BRIGHT.map(([a, b]) => during(t, a, b, 0.1, 0.1))), low = Math.max(0, ...CARDS.map((c) => during(t, c.from - 0.05, c.to, 0.2, 0.2))) * (1 - 0.45 * bright), h = HOOKS.find((x) => t >= x.from - 0.1 && t < x.to), k = h ? ramp(t, h.from - 0.1, h.from + .0355) * (1 - ramp(t, h.to - 0.2, h.to)) * (1 - 0.25 * bright) : 0, mid = h ? (((h.top ?? 170) + 90 * h.rows.length + 60) / 1920) * 100 : 0;
+  const t = useTime(), bright = Math.max(...BRIGHT.map(([a, b]) => during(t, a, b, 0.1, 0.1))), low = Math.max(0, ...CARDS.map((c) => during(t, c.from - 0.05, c.to, 0.2, 0.2))) * (1 - 0.45 * bright), h = useTitles().find((x) => t >= x.from - 0.1 && t < x.to), k = h ? ramp(t, h.from - 0.1, h.from + .0355) * (1 - ramp(t, h.to - 0.2, h.to)) * (1 - 0.25 * bright) : 0, mid = h ? (((h.top ?? 170) + 90 * h.rows.length + 60) / 1920) * 100 : 0;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(10,8,6,0) 58%, rgba(10,8,6,${0.4 * low}) 70%, rgba(10,8,6,${0.46 * low}) 80%, rgba(10,8,6,${0.1 * low}) 94%, rgba(10,8,6,0) 100%)` }} />
@@ -92,12 +97,15 @@ const Veil: React.FC = () => {
 /** Channel mark, bottom right. */
 const Watermark: React.FC = () => <div style={{ position: "absolute", right: 56, bottom: 62, fontFamily: oswald, fontWeight: 500, fontSize: 34, color: "#fff6e4", opacity: 0.6, textShadow: "0 2px 10px rgba(0,0,0,.6)" }}>@CalledtoServe</div>;
 
-export const Words: React.FC = () => useTime() < M.clap ? null : (
+export const Words: React.FC = () => {
+  const colour = useVideoConfig().id === "ColourWords";
+  return useTime() < M.clap ? null : (
   <AbsoluteFill>
     <Veil />
 
     <Hook />
     <Captions />
-    <Watermark />
+    {!colour && <Watermark />}
   </AbsoluteFill>
 );
+};

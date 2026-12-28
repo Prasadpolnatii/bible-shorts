@@ -8,16 +8,18 @@ import numpy as np
 cv2.setNumThreads(1)
 score=json.loads(Path("out/g3-clock.json").read_text())
 marks, cues=score["marks"], score["stage"]
+colour='--colour' in sys.argv
+pics,words=('colour','colourWords') if colour else ('pics','words')
 fps=30
 frames=round(fps*marks["end"])
 def picture(i):
-    p=Path(f"out/pics/{i:05}.jpg")
+    p=Path(f"out/{pics}/{i:05}.jpg")
     rgb=cv2.imread(str(p))
     if rgb is None or rgb.shape!=(480,270,3) or not p.read_bytes().endswith(b'\xff\xd9'):
         raise ValueError(f"Incomplete picture {i}")
     return rgb
 def overlay(i):
-    rgba=cv2.imread(f"out/words/element-{i:04}.png",cv2.IMREAD_UNCHANGED)
+    rgba=cv2.imread(f"out/{words}/element-{i:04}.png",cv2.IMREAD_UNCHANGED)
     if rgba is None or rgba.shape!=(480,270,4):
         raise ValueError(f"Incomplete title frame {i}")
     return rgba
@@ -51,7 +53,7 @@ for i in range(frames):
         p=cv2.addWeighted(p,1-k,picture(0),k,0)
     text=overlay(i)
     alpha=text[:,:,3:4].astype(np.float32)/255
-    # Let the last watermark leave with the caption. Frame zero has no text.
+    # Fade the overlay into the loop. Frame zero has no text.
     alpha*=min(1,(frames-1-i)/5)
     p=np.rint(p*(1-alpha)+text[:,:,:3]*alpha).astype(np.uint8)
     sys.stdout.buffer.write(p.tobytes())

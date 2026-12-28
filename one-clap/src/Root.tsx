@@ -17,6 +17,7 @@ const size = { durationInFrames: Math.round(score.duration * score.fps), fps: sc
 export const Root: React.FC = () => (
   <>
     <Composition id="Film" component={Film} {...size} />
+    <Composition id="ColourWords" component={Words} {...size} />
     <Composition id="Words" component={Words} {...size} />
   </>
 );

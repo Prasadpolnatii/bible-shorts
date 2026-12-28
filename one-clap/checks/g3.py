@@ -19,6 +19,15 @@ master=Path('out/ONE-CLAP-G2.wav')
 assert hashlib.sha256(master.read_bytes()).hexdigest()=='928be7ef27915e8d663acc4195378b5718704d44c881a8d99c39ffdee7927cd8'
 ref,sr=sf.read(master,dtype='float32')
 assert sr==48000 and ref.shape==(3840000,2)
+colour='--colour' in sys.argv
+if colour:
+    alt,rate=sf.read('out/colour.wav',dtype='float32')
+    assert rate==sr and alt.shape==ref.shape
+    lo,hi=round(75.22*sr),round(77.8*sr)
+    assert np.array_equal(ref[:lo],alt[:lo]) and np.array_equal(ref[hi:],alt[hi:])
+    voice,_=sf.read('public/audio/voice.wav',start=lo,stop=hi)
+    assert abs(np.corrcoef(voice,alt[lo:hi].mean(1))[0,1])<.03
+    ref=alt
 i=round(sr*data['ends']['G1'])
 assert not ref[i:i+round(.83*sr)].any() and ref[i+round(.83*sr):i+sr].any()
 assert not ref[i+sr:i+round(1.6*sr)].any()
@@ -35,6 +44,13 @@ for n in range(2400):
     ok,f=cap.read()
     assert ok,n
     if not n:first=f
+    if colour:
+        if n in (90,294,420,687,1170,1670,1790,2110,2280):
+            assert cv2.cvtColor(f,cv2.COLOR_BGR2HSV)[:,:,1].mean()>20,n
+        # In the watermark region only the full-width caption gradient can
+        # remain. Its alpha must be constant across the row.
+        png=cv2.imread(f'out/colourWords/element-{n:04}.png',-1)
+        assert np.ptp(png[453:467,200:259,3].astype(int),axis=1).max()<=2,n
 assert not cap.read()[0]
 diff=cv2.absdiff(first,f).mean()
 print(f'{n+1} frames, 270x480, 30 fps, 80 s. Loop mean absolute difference {diff:.3f}/255.')
