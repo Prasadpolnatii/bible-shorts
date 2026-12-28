@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101718">
+<title>One Clap · Golconda, 1687</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff6e2;background:radial-gradient(ellipse at 24% 29%,#263938,#101718 64%);font:16px/1.5 system-ui,sans-serif;min-height:100svh}
+main{width:min(100% - 40px,920px);margin:auto;padding:6vh 0}
+section{display:flex;align-items:center;justify-content:center;gap:clamp(28px,6vw,88px)}
+video{display:block;width:min(100%,41vh,415px);max-height:75vh;background:#070a09;aspect-ratio:9/16;border-radius:10px;box-shadow:0 18px 50px #0007;outline:1px solid #fff2}
+aside{width:min(100%,365px)}
+h1{margin:12px 0 0;font:normal clamp(3.5rem,7.4vw,5.8rem)/1.06 Georgia,serif;letter-spacing:-.052em}
+small{color:#efbf72;text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:650}
+p{color:#dedbd3;margin:12px 0 25px}
+a{color:#ffda93;text-decoration-thickness:1px;text-underline-offset:4px}
+a.main{display:block;text-align:center;background:#f2c16b;padding:14px 15px;color:#21180a;border-radius:8px;font-weight:750;text-decoration:none}
+a.main:hover{background:#ffdb9b}
+a.light{display:block;padding:12px;margin-top:12px;color:#f5e9d4;background:#ffffff09;border:1px solid #ffffff39;text-align:center;border-radius:8px;text-decoration:none;font-weight:550}
+nav{display:flex;justify-content:center;gap:12px 22px;flex-wrap:wrap;margin-top:21px;font-size:15px}
+.meta{display:block;color:#c8c9c4;text-align:center;font-size:13px;margin:8px 0 18px}
+@media(max-width:680px){main{padding:15px 0 30px}section{flex-direction:column;gap:15px}video{width:min(100%,31.5svh)}aside{text-align:center;width:100%}h1{margin-top:2px;font-size:2.7rem}p{margin:6px 0 14px;font-size:14px}nav{gap:12px 18px}}
+</style>
+<main>
+<section>
+<video controls playsinline preload="metadata" poster="One-Clap-Cover.jpg" src="One-Clap-Mobile.mp4" aria-label="One Clap with revised narration and English captions"></video>
+<aside>
+<small>Golconda Fort &nbsp; / &nbsp; 1687</small>
+<h1>One Clap</h1>
+<p>Revised narration &nbsp;·&nbsp; 1 min 20 sec<br>English captions &nbsp;·&nbsp; Stereo</p>
+<a class="main" href="One-Clap-4K.mp4" download="One-Clap-4K.mp4">Download 4K MP4 ↓</a>
+<span class="meta">2160 × 3840 &nbsp;·&nbsp; 30 fps &nbsp;·&nbsp; SIZE4K MB</span>
+<a class="light" href="One-Clap-Mobile.mp4" download>Download mobile MP4 · SIZEMOBILE MB</a>
+<nav><a href="One-Clap-4K.mp4">Play in 4K</a><a href="One-Clap-Audio.m4a" download>Audio</a><a href="One-Clap-Script.txt">Transcript</a></nav>
+</aside>
+</section>
+</main>
+<script>
+const player=document.querySelector('video');
+player.addEventListener('error',async()=>{
+ const response=await fetch('One-Clap-Mobile.mp4');
+ if(response.ok) player.src=URL.createObjectURL(await response.blob());
+},{once:true});
+</script>
+</html>

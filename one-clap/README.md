@@ -4,7 +4,11 @@ Golconda Fort, India, 1687. A historical short in progress for @CalledtoServe.
 
 The [film order](../ONE-CLAP-prompt-for-Codex.md) governs this build. The [G1 pictures](review/G1) include the [approved landscape study](review/G1/revised). [Watch G3](review/G3/ONE-CLAP-G3.mp4) · [Scored pictures](review/G3/pictures.jpg) · [Review notes](review/G3/README.md) · [Timeline](review/G3/timeline.jpg)
 
-## G3 · Awaiting picture review
+## 4K colour edition
+
+See the [dialogue revision and delivery notes](review/uhd/README.md) for the revised narration, captions and 4K workflow. The previous [colour review](review/colour/) and [grey cut](review/G3/) remain available for comparison.
+
+## G3 · Grey picture review
 
 The grey film runs for 80 seconds at 270 × 480, 30 fps. This is a rebuild from `9b4c36c`. The saved [G2 source mix](public/audio/mix.wav) is unchanged. The original G2 export script reproduces the [approved G2 review](review/G2/ONE-CLAP-G2.mp3) byte for byte. G3 uses its 48 kHz WAV master throughout. The MP4 uses AAC for playback. The local MOV contains the exact PCM samples of that master.
 
