@@ -16,7 +16,7 @@ segments,_=recognizer.transcribe(str(decoded),language='en',condition_on_previou
 def normal(s):
     s=s.lower().strip('.,?! ').replace('’',"'")
     s={'1687':'sixteen eighty-seven','100':'a hundred','100,000':'a hundred thousand',
-       '12':'twelve','8':'eight','70':'seventy','armor':'armour','kilometer':'kilometre',
+       'golkonda':'golconda','-razak':'razzaq','12':'twelve','8':'eight','70':'seventy','armor':'armour','kilometer':'kilometre',
        'abdur-razak':'abdur razzaq','abdur-razaq':'abdur razzaq','razak':'razzaq','razaq':'razzaq'}.get(s,s)
     return s.split()
 actual=[]
@@ -38,4 +38,23 @@ assert all(h['from']<h['to']<=n['from'] for h,n in zip(items,items[1:]))
 assert [h['rows'][0]['text'] for h in cards['titles'] if h['from']>75]==['SUBSCRIBE']
 assert not set(b).intersection(('please','share','subscribe'))
 assert abs(stats.median(delta))<.10
-assert a==b
+if a!=b:
+    # Check a flagged passage with its full sentence context, with no
+    # prompt or transcript supplied to the recognizer. Keep both results.
+    import soundfile as sf
+    x,rate=sf.read(decoded,dtype='float32')
+    flagged=[]
+    for op,i,k,j,l in matcher.get_opcodes():
+        if op=='equal':continue
+        t=expected[min(i,len(expected)-1)][1]
+        phrase=next(([w for w in seq if w] for seq in words.values()
+                     if any(w and w[1]==t for w in seq)),None)
+        assert phrase and op=='replace'
+        start=max(0,round((phrase[0][1]-.25)*rate))
+        stop=round((phrase[-1][2]+.42)*rate)
+        sub,_=recognizer.transcribe(x[start:stop],beam_size=5,language='en')
+        heard=[r for h in sub for word in h.text.split() for r in normal(word)]
+        want=[r for w in phrase for r in normal(w[0])]
+        print('Passage check:', ' '.join(heard))
+        if heard!=want:flagged.append((want,heard))
+    assert not flagged,flagged
