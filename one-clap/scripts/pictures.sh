@@ -11,4 +11,6 @@ cd "$(dirname "$0")/.."
 width="${1:-1080}" last=$(python3 -c "import json; s=json.load(open('src/score.json')); print(round(s['duration']*s['fps'])-1)")
 [ -x build/lens ] || OIDN="${OIDN:-$(bash scripts/tools.sh)}" bash lens/build.sh
 out="out/$width/pictures"; mkdir -p "$out"
-LENS_DETAIL="${LENS_DETAIL:-1}" LENS_SPP="${LENS_SPP:-$([ "$width" -gt 1500 ] && echo 5 || echo 8)}" build/lens frames "$out" "$width" $((width * 16 / 9)) "${2:-0}" "${3:-$last}"
+export G3_COLOUR=1 LENS_BOUNCES=0 LENS_SCORE=src/colour-clock.json LENS_CACHE=cache/colour
+mkdir -p "$LENS_CACHE"
+LENS_DETAIL="${LENS_DETAIL:-1}" LENS_SPP="${LENS_SPP:-2}" build/lens frames "$out" "$width" $((width * 16 / 9)) "${2:-0}" "${3:-$last}"

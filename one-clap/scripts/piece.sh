@@ -11,7 +11,7 @@ if [ "$width" -gt 1500 ]; then rate="-crf 18 -maxrate 38M -bufsize 57M" crisp=7:
 mkdir -p "$out/film" "$out/log"
 bash scripts/pictures.sh "$width" "$a" "$b" > "$out/log/pictures-$a.log"
 if [ "${PLAIN:-0}" = 1 ]; then        # only the pictures, nearly without loss: titles and captions are laid over them later (scripts/finish.sh)
-  ffmpeg -v error -y -framerate 30 -start_number "$a" -i "$out/pictures/%05d.jpg" -frames:v $((b - a + 1)) -vf "unsharp=$crisp:5:5:0,scale=in_range=pc:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 11 -g 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out/film/$(printf %05d "$a").mp4"
+  ffmpeg -v error -y -framerate 30 -start_number "$a" -i "$out/pictures/%05d.jpg" -frames:v $((b - a + 1)) -vf "unsharp=$crisp:5:5:0,scale=in_range=pc:in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryfast -crf 12 -maxrate 135M -bufsize 200M -g 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "$out/film/$(printf %05d "$a").mp4"
   exit
 fi
 [ -d "$out/bundle" ] || npx remotion bundle --out-dir="$out/bundle" --log=error

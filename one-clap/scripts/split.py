@@ -6,8 +6,11 @@ of the 20 that may work at once, the fast ones simply take more of them.
 import json, pathlib, sys
 
 S = json.loads((pathlib.Path(__file__).resolve().parent.parent / "src" / "score.json").read_text()); M, FPS, N = S["marks"], S["fps"], round(S["duration"] * S["fps"])
-# measured seconds for one picture of each scene in 1080p on GitHub's four cores: only the proportions matter
-EFFORT = dict(street=8.8, turn=13.0, city=12.0, hall=21.6, hand=21.5, nobody=40.0, king=59.0, read=42.0, drop=33.0, dig=12.5, clay=12.5, son=13.3, daniel=27.0, scales=21.8, river=19.5, ruin=10.5, fall=9.4, like=8.1)
+# Relative cost of the 16 One Clap shots. Close faces, crowds and the
+# approach through the gate have the heaviest visibility work.
+EFFORT = dict(open=6, guard=10, jewel=4, camp=6, shot=4, night=4, tunnel=3,
+              months=4, door=4, wake=4, ride=6, still=6, dawn=5,
+              emperor=5, today=7)
 
 def effort(frame):
     return max((M[k], v) for k, v in EFFORT.items() if M[k] <= frame / FPS + 1e-4)[1]
