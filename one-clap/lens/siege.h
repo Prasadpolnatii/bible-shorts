@@ -1,6 +1,7 @@
 // Members of Grey, all model distances in metres.
 float cue(const char* name){return film(at(name));}
 void tiny(Xf p,int mat=M_DARKSTONE){
+  if(colour){soldier(p,mat);return;}
   put(model("tiny"+std::to_string(mat),[=]{Mesh m;
     boxInto(m,Tr(0,1,0),{.215f,.45f,.125f},mat);
     for(int k:{-1,1})boxInto(m,Tr(.105f*k,.3f,0),{.082f,.34f,.09f},M_BLACK);

@@ -9,7 +9,9 @@
 struct Grey : FortDetail {
   V3 key, eye;
   float power, fill, sky, clockTime;
+  #include "colour.h"
   void build() override {
+    if(colour){colourPass();return;}
     w.sky=[this](V3 d,bool){return v3(sky*(1-.76f*sat(d.y))+.7f*sky*powf(sat(dot(d,key)),20));};
     w.paint=[this](const World& world,const Hit& h,float px,Skin& s) {
       float a=.34f, spec=0;
@@ -62,8 +64,9 @@ struct Grey : FortDetail {
   }
   void gem(Xf x,float r) {put(model("gem",[]{return mughalCut(5,1.1f,128);}),x*Sc(r));}
   void floor(float y,int mat=M_SOIL) {cube(Tr(0,y-.2f,0),{1200,.2f,1200},mat);}
-  void spark(Shot& s,V3 p,float r,float k=2){s.sparks.push_back({p,p,v3(k),r});}
+  void spark(Shot& s,V3 p,float r,float k=2){s.sparks.push_back({p,p,colour?V3{1.55f,.71f,.14f}*k:v3(k),r});}
   void castle(bool inside=true){
+    if(colour&&inside) put(model("stone-trim",surrounds),{});
     if(inside) put(model("gatehall",[&]{return hall(.09f);}),{});
     put(model("summit",[&]{return pavilion(.085f);}),Tr(0,TOP,HZ));
     put(model("land",[]{return sheet(190,300,[](float u,float v){
@@ -174,6 +177,7 @@ struct Grey : FortDetail {
     else if(T<at("emperor"))morning(s,t);
     else honour(s,t);
     eye=s.cam.p;
+    if(colour){s.g.colour=1.04f;s.g.contrast=1.13f;s.haze.col=s.haze.col*(sky>.2f?V3{1.19f,.99f,.78f}:V3{.45f,.88f,1.64f});}
   }
 };
 #define SETS SET("grey",Grey)

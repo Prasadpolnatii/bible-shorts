@@ -39,13 +39,20 @@ void awake(Shot& s,float t){
     oval(Tr(0,0,-.037f),{.13f,.14f,.045f},M_SKIN);
     oval(Tr(0,0,.005f),{.021f,.001f+.008f*open,.006f},M_LINEN);
     Xf iris=Tr(.004f*go(a,.56f,.86f)-.002f,0,.0105f);
-    oval(iris,{.006f,.006f*open+.0001f,.0016f},M_DARKSTONE);
+    oval(iris,{.006f,.006f*open+.0001f,.0016f},colour?M_PICTURE:M_DARKSTONE);
+    if(colour)for(int i=0;i<220;i++){
+      V3 h=hv(i,172);float u=h.x*2-1,curve=sqrtf(1-u*u);
+      oval(Tr(u*.023f,.012f+(.001f+.004f*h.y)*curve-.002f*u,.0102f)*Rz(-.67f-.7f*h.z),
+          {.00011f,.0021f,.00009f},M_BLACK);
+      if(i%3==0)oval(Tr(u*.021f,.008f*open*curve+.0004f,.0126f)*Rz(-u*.7f),
+          {.000081f,.0009f+.0011f*h.z,.00011f},M_BLACK);
+    }
     oval(iris*Tr(0,0,.001f),{.003f,.003f*open+.00005f,.001f},M_BLACK);
     for(int i:{-1,1})oval(iris*Tr(i*.0012f,.001f,.002f),v3(.00051f*open+.00001f),M_FLAME);
     for(int i=-32;i<=32;i++){
       float u=i/32.f,curve=sqrtf(1-u*u);
       oval(Tr(u*.021f,.008f*open*curve,.0125f),{.00064f,.00061f,.0005f},M_BLACK);
-      oval(Tr(u*.022f,.013f+.003f*curve-.002f*u,.009f)*Rz(-.33f),{.0018f,.0016f*curve+.0001f,.001f},M_BLACK);
+      if(!colour)oval(Tr(u*.022f,.013f+.003f*curve-.002f*u,.009f)*Rz(-.33f),{.0018f,.0016f*curve+.0001f,.001f},M_BLACK);
     }
     look(s,{.004f,.003f,.09f-.021f*open},{0,0,.009f},49);s.g.fade=1-go(a,0,.22f);
   }else if(b<-.26f){
@@ -140,6 +147,18 @@ void morning(Shot& s,float t){
   light({.82f,.34f,.24f},1.15f,.29f,.91f);
   s.g.white=1-go(a,0,.39f);floor(0,M_SAND);
   put(model("palm",[]{return City::palm(3);}),Tr(-.78f,0,-2.74f));
+  if(colour){
+    for(int i=0;i<70;i++){
+      V3 q=hv(i,121);
+      put(model("boulder",[]{return rock(3);}),Tr((q.x-.5f)*98,0,-20-q.z*8)*Ry(i)*Sc(.44f+q.y*2.7f));
+      if(i%5==0)put(model("palm",[]{return City::palm(3);}),Tr((q.x-.5f)*98,0,-16-q.z*7)*Ry(i)*Sc(.58f+q.y*.6f));
+    }
+    for(int i=0;i<470;i++){
+      V3 q=hv(i,99);float x=(q.x-.5f)*10,z=-q.z*8;
+      if(fabsf(x)<1.4f&&z> -2.6f)continue;
+      put(model("dry-grass",[]{return tuft(16,21,.28f,.22f,.013f);}),Tr(x,0,z)*Ry(i)*Sc(.29f+.96f*q.y));
+    }
+  }
   Xf rest=Tr(.82f,0,-1.57f)*Ry(-1.08f)*Sc(1,1+.006f*sinf(4*t),1);
   // Keep the tested body. The standing horse bears weight on all four feet.
   put(model("at-rest",[]{
@@ -150,6 +169,11 @@ void morning(Shot& s,float t){
   }),rest);
   for(int j:{-1,1})for(int k:{-1,1}){
     V3 a=rest.pt({.14f*j,1.09f,.51f*k-.09f}),b=rest.pt({.135f*j,.51f,.52f*k-.14f+.045f*j}),c=rest.pt({.15f*j,.064f,.52f*k-.09f+.065f*j});
+    if(colour){
+      oval(Tr(mix(a,b,.28f))*Rx(.085f),{.102f,.31f,k<0?.16f:.108f},M_CAMEL);
+      oval(Tr(b),{.057f,.091f,.077f},M_CAMEL);
+      oval(Tr(mix(b,c,.82f)),{.049f,.096f,.064f},M_CAMEL);
+    }
     rod(a,b,.077f,M_CAMEL);rod(b,c,.039f,M_CAMEL);oval(Tr(c),{.085f,.066f,.062f},M_BLACK);
   }
   oval(rest*Tr(0,.85f,-.897f)*Rx(.23f),{.076f,.56f,.054f},M_BLACK);
@@ -193,6 +217,7 @@ void honour(Shot& s,float t){
   }else{
     light({.73f,.36f,.33f},1.36f,.17f,.74f);
     castle();floor(-.015f);
+    if(colour)detailedGate();
     Folk f;f.id=2;f.P=pose::command(0,{0,1,0});f.P.nod=.26f*go(a,2.4f,4.1f);f.m=mood::stern();
     Xf x=Tr(0,0,62)*Ry(PI)*Sc(.966f);human(*this,"emperor",f,x,x,1,true,false);
     oval(x*eyesOf(f.P)*Tr(0,.097f,-.09f),{.14f,.095f,.155f},M_LINEN);
